@@ -1,92 +1,237 @@
 import asyncio
-from contextlib import suppress
-from fastapi import FastAPI, APIRouter, Query
-from dotenv import load_dotenv
-from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
-from pymongo import ASCENDING, DESCENDING, IndexModel
+import csv
+import io
 import os
+import re
+import secrets
 import logging
+from contextlib import suppress
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
-import uuid
-from datetime import datetime, timezone
+from typing import Annotated, List, Literal, Optional
 
+from dotenv import load_dotenv
+from fastapi import FastAPI, APIRouter, Depends, HTTPException, Header
+from fastapi.responses import StreamingResponse
+from motor.motor_asyncio import AsyncIOMotorClient
+from pydantic import BaseModel, BeforeValidator, ConfigDict, EmailStr, Field, field_validator
+from pymongo import ASCENDING, DESCENDING, IndexModel
+from starlette.middleware.cors import CORSMiddleware
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
+client = AsyncIOMotorClient(os.environ['MONGO_URL'])
 db = client[os.environ['DB_NAME']]
 
-# One entry per collection: every field a route filters, sorts or dedupes on. Add the index in the same edit as the query.
+ADMIN_USERNAME = os.environ['ADMIN_USERNAME']
+ADMIN_PASSWORD = os.environ['ADMIN_PASSWORD']
+SESSION_HOURS = 12
+
 INDEXES: dict[str, list[IndexModel]] = {
-    "status_checks": [
-        IndexModel([("id", ASCENDING)], name="id", unique=True),
-        IndexModel([("timestamp", DESCENDING)], name="timestamp_desc"),
+    "diagnostic_leads": [IndexModel([("created_at", DESCENDING)], name="created_at_desc")],
+    "webinar_registrations": [IndexModel([("created_at", DESCENDING)], name="created_at_desc")],
+    "admin_sessions": [
+        IndexModel([("token", ASCENDING)], name="token", unique=True),
+        IndexModel([("expires_at", ASCENDING)], name="expires_ttl", expireAfterSeconds=0),
     ],
 }
 
 
 async def ensure_indexes() -> None:
     for collection, models in INDEXES.items():
-        for model in models:  # one at a time so a bad spec skips only itself
+        for model in models:
             try:
                 await db[collection].create_indexes([model])
-            except Exception as exc:  # never block boot on an index; the log line names what to fix
+            except Exception as exc:
                 logging.getLogger(__name__).error("ensure_indexes(%s.%s): %s", collection, model.document["name"], exc)
 
-# Create the main app without a prefix
-app = FastAPI()
 
-# Create a router with the /api prefix
+PyObjectId = Annotated[str, BeforeValidator(str)]
+
+
+class BaseDocument(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+    id: Optional[PyObjectId] = Field(default=None, alias="_id")
+
+    def to_mongo(self) -> dict:
+        return self.model_dump(by_alias=True, exclude={"id"})
+
+    @classmethod
+    def from_mongo(cls, doc: dict):
+        return cls.model_validate(doc)
+
+
+PHONE_RE = re.compile(r"^[6-9]\d{9}$")
+
+
+def normalize_phone(v: str) -> str:
+    digits = re.sub(r"\D", "", v or "")
+    if len(digits) == 12 and digits.startswith("91"):
+        digits = digits[2:]
+    if not PHONE_RE.match(digits):
+        raise ValueError("Enter a valid 10-digit Indian mobile number")
+    return "+91" + digits
+
+
+Experience = Literal["<1 year", "1–2 years", "2–5 years", "5+ years"]
+Style = Literal["Intraday", "F&O", "Swing", "Other"]
+Capital = Literal["Below ₹2 lakh", "₹2–10 lakh", "₹10–50 lakh", "₹50 lakh–₹1 crore", "Above ₹1 crore"]
+Challenge = Literal["FOMO", "Revenge Trading", "Moving Stop Loss", "Exiting Too Early",
+                    "Not Following Plan", "Overtrading", "Other"]
+
+
+class ContactIn(BaseModel):
+    full_name: str = Field(min_length=2, max_length=120)
+    email: EmailStr
+    phone: str
+
+    @field_validator("full_name")
+    @classmethod
+    def strip_name(cls, v: str) -> str:
+        v = v.strip()
+        if len(v) < 2:
+            raise ValueError("Full name is required")
+        return v
+
+    @field_validator("phone")
+    @classmethod
+    def check_phone(cls, v: str) -> str:
+        return normalize_phone(v)
+
+
+class DiagnosticLeadIn(ContactIn):
+    experience: Experience
+    trading_style: List[Style] = Field(min_length=1)
+    capital: Capital
+    challenge: Challenge
+    message: Optional[str] = Field(default="", max_length=2000)
+    consent: bool
+    cta_source: Optional[str] = Field(default="", max_length=40)
+
+    @field_validator("consent")
+    @classmethod
+    def must_consent(cls, v: bool) -> bool:
+        if not v:
+            raise ValueError("Consent is required")
+        return v
+
+
+class WebinarIn(ContactIn):
+    cta_source: Optional[str] = Field(default="", max_length=40)
+
+
+class DiagnosticLead(BaseDocument, DiagnosticLeadIn):
+    created_at: str
+
+
+class WebinarRegistration(BaseDocument, WebinarIn):
+    created_at: str
+
+
+class LoginIn(BaseModel):
+    username: str
+    password: str
+
+
+app = FastAPI()
 api_router = APIRouter(prefix="/api")
 
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+def now_iso() -> str:
+    return datetime.now(timezone.utc).isoformat()
 
-class StatusCheckCreate(BaseModel):
-    client_name: str
 
-# Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Zero to Consistency API"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks(limit: int = Query(20, ge=1, le=100)):
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).sort("timestamp", -1).limit(limit).to_list(limit)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
+@api_router.get("/config")
+async def public_config():
+    return {
+        "calendly_url": os.environ.get("CALENDLY_URL", ""),
+        "whatsapp_number": os.environ.get("WHATSAPP_NUMBER", ""),
+    }
 
-# Include the router in the main app
+
+@api_router.post("/diagnostic-leads", status_code=201)
+async def create_lead(payload: DiagnosticLeadIn):
+    lead = DiagnosticLead(**payload.model_dump(), created_at=now_iso())
+    res = await db.diagnostic_leads.insert_one(lead.to_mongo())
+    return {"id": str(res.inserted_id), "ok": True}
+
+
+@api_router.post("/webinar-registrations", status_code=201)
+async def create_registration(payload: WebinarIn):
+    reg = WebinarRegistration(**payload.model_dump(), created_at=now_iso())
+    res = await db.webinar_registrations.insert_one(reg.to_mongo())
+    return {"id": str(res.inserted_id), "ok": True}
+
+
+@api_router.post("/admin/login")
+async def admin_login(payload: LoginIn):
+    ok_user = secrets.compare_digest(payload.username, ADMIN_USERNAME)
+    ok_pass = secrets.compare_digest(payload.password, ADMIN_PASSWORD)
+    if not (ok_user and ok_pass):
+        raise HTTPException(status_code=401, detail="Invalid ID or password")
+    token = secrets.token_urlsafe(32)
+    await db.admin_sessions.insert_one({
+        "token": token,
+        "expires_at": datetime.now(timezone.utc) + timedelta(hours=SESSION_HOURS),
+    })
+    return {"token": token}
+
+
+async def require_admin(authorization: str = Header(default="")) -> None:
+    token = authorization.removeprefix("Bearer ").strip()
+    if not token:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    session = await db.admin_sessions.find_one({"token": token})
+    if not session or session["expires_at"].replace(tzinfo=timezone.utc) < datetime.now(timezone.utc):
+        raise HTTPException(status_code=401, detail="Session expired")
+
+
+@api_router.post("/admin/logout", dependencies=[Depends(require_admin)])
+async def admin_logout(authorization: str = Header(default="")):
+    await db.admin_sessions.delete_one({"token": authorization.removeprefix("Bearer ").strip()})
+    return {"ok": True}
+
+
+COLLECTIONS = {
+    "diagnostic_leads": (DiagnosticLead, ["created_at", "full_name", "email", "phone", "experience",
+                                          "trading_style", "capital", "challenge", "message", "consent", "cta_source"]),
+    "webinar_registrations": (WebinarRegistration, ["created_at", "full_name", "email", "phone", "cta_source"]),
+}
+
+
+async def fetch_all(name: str) -> list[dict]:
+    model, _ = COLLECTIONS[name]
+    docs = await db[name].find({}).sort("created_at", -1).to_list(5000)
+    return [model.from_mongo(d).model_dump() for d in docs]
+
+
+@api_router.get("/admin/{name}", dependencies=[Depends(require_admin)])
+async def admin_list(name: Literal["diagnostic_leads", "webinar_registrations"]):
+    return await fetch_all(name)
+
+
+@api_router.get("/admin/{name}/export", dependencies=[Depends(require_admin)])
+async def admin_export(name: Literal["diagnostic_leads", "webinar_registrations"]):
+    rows = await fetch_all(name)
+    _, cols = COLLECTIONS[name]
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(cols)
+    for r in rows:
+        writer.writerow([", ".join(r[c]) if isinstance(r[c], list) else r[c] for c in cols])
+    data = "\ufeff" + buf.getvalue()
+    return StreamingResponse(
+        iter([data]), media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{name}.csv"'},
+    )
+
+
 app.include_router(api_router)
 
 app.add_middleware(
@@ -97,20 +242,17 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+
 
 @app.on_event("startup")
 async def start_index_build():
-    app.state.index_task = asyncio.create_task(ensure_indexes())  # background: a big index build must not block boot
+    app.state.index_task = asyncio.create_task(ensure_indexes())
+
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
-    app.state.index_task.cancel()  # stop a build still running before its client closes
+    app.state.index_task.cancel()
     with suppress(asyncio.CancelledError):
         await app.state.index_task
     client.close()

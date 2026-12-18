@@ -1,0 +1,334 @@
+{
+  "project_name": "Zero to Consistency — Trading Psychology Coaching",
+  "app_type": "landing_page_with_admin",
+  "concept": "Calm mind vs. chaotic market — progressive emotional journey from market noise/tension to psychological clarity and disciplined execution",
+  "brand_identity": {
+    "archetype": "The Sports Psychologist for High-Stakes Traders",
+    "tone": "Calm, deeply credible, introspective, uncompromising, scientific. NOT a trading guru. Zero profit-porn, zero green/red candlestick overload, zero Lambos or fake P&L screenshots.",
+    "signature_motifs": [
+      "Big graphic arcs bleeding off corner boundaries",
+      "Chunky architectural directional arrows leading the eye to next actions",
+      "Dynamic abstract SVG: jagged chaotic intraday price line smoothing into a laser-calm steady horizontal flow line",
+      "Pill-shaped bold uppercase CTA buttons with subtle ambient lift and glass shine",
+      "Alternating rhythmic dark and light sections creating visual breathing room and pacing"
+    ]
+  },
+  "typography": {
+    "fonts": {
+      "display": {
+        "family": "Outfit",
+        "weights": ["500", "600", "700", "800"],
+        "usage": "Main hero headlines, section H2 titles, milestone numbers, card titles",
+        "tailwind_class": "font-['Outfit',sans-serif]"
+      },
+      "poster": {
+        "family": "Anton",
+        "weights": ["400"],
+        "usage": "Large uppercase punch wordmarks, section watermarks, cropped background numbers, high-impact statements",
+        "tailwind_class": "font-['Anton',sans-serif]"
+      },
+      "body": {
+        "family": "Manrope",
+        "weights": ["400", "500", "600", "700"],
+        "usage": "Body paragraphs, bullet points, form inputs, captions, tracked top eyebrow labels",
+        "tailwind_class": "font-['Manrope',sans-serif]"
+      }
+    },
+    "google_fonts_import": "https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap",
+    "hierarchy": {
+      "hero_h1": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]",
+      "section_h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-[1.15]",
+      "subsection_h3": "text-xl sm:text-2xl font-semibold tracking-tight",
+      "card_h4": "text-lg sm:text-xl font-semibold",
+      "body_lg": "text-base sm:text-lg font-normal leading-relaxed",
+      "body_base": "text-sm sm:text-base font-normal leading-relaxed",
+      "caption": "text-xs sm:text-sm font-medium",
+      "eyebrow_badge": "text-xs font-bold uppercase tracking-[0.22em]"
+    }
+  },
+  "colors": {
+    "primary_accent": "#FCD800",
+    "primary_neutrals": {
+      "jet_black": "#0A0A0A",
+      "paper_white": "#FFFFFF",
+      "raised_black": "#1A1A1A"
+    },
+    "secondary_palette": {
+      "yellow_tint": "#F4E9A1",
+      "cream": "#FFFDE8",
+      "concrete": "#4D4D4D",
+      "concrete_light": "#969696",
+      "copper": "#A87F66",
+      "night_tint": "#433C29"
+    },
+    "semantic_mapping": {
+      "cta_button_bg": "#FCD800",
+      "cta_button_text": "#0A0A0A",
+      "cta_button_hover": "#F4E9A1",
+      "dark_section_bg": "#0A0A0A",
+      "dark_section_surface": "#1A1A1A",
+      "dark_section_border": "rgba(255, 255, 255, 0.08)",
+      "dark_section_text": "#FFFFFF",
+      "dark_section_muted": "#969696",
+      "light_section_bg": "#FFFDE8",
+      "light_section_surface": "#FFFFFF",
+      "light_section_border": "rgba(10, 10, 10, 0.08)",
+      "light_section_text": "#0A0A0A",
+      "light_section_muted": "#4D4D4D",
+      "warning_and_cross": "#A87F66",
+      "success_and_check": "#FCD800",
+      "accent_border_glow": "rgba(252, 216, 0, 0.25)",
+      "sticky_nav_bg": "rgba(10, 10, 10, 0.85)"
+    }
+  },
+  "layout_and_sections": {
+    "max_width": "max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8",
+    "section_vertical_padding": "py-20 sm:py-28 lg:py-32",
+    "sections_in_order": [
+      {
+        "index": 1,
+        "name": "Hero Section",
+        "theme": "dark",
+        "bg_color": "#0A0A0A",
+        "component_name": "HeroSection",
+        "layout": "Two-column grid (text & CTAs left, interactive SVG graph & pill highlights right). Large arc watermark bleed in top right corner. Abstract SVG demonstrates jagged red/amber chaotic intraday price line smoothing into laser-focused steady golden horizontal flow line with animated pulse. 3 highlight pills with Calendar, User, Activity icons (e.g. '1-on-1 Personalized Coaching', '8 Weeks Systematic Protocol', 'Daily Live Trading Room Review').",
+        "primary_cta": "Book a Diagnostic Call",
+        "secondary_cta": "Explore Webinar"
+      },
+      {
+        "index": 2,
+        "name": "Who This Program Is NOT For",
+        "theme": "dark",
+        "bg_color": "#1A1A1A",
+        "component_name": "NotForSection",
+        "layout": "High-contrast qualification block. 4 disqualification criteria cards with muted Copper #A87F66 ✕ icons (No get-rich-quick gamblers, no signal-seekers, no revenge-trading denialists, no capital gamblers without risk respect). Prominent callout quote box stating: 'We train discipline, not fortune-telling.'",
+        "elements": ["4 Disqualification cards with Copper ✕", "Callout card with thick Safety Yellow left border"]
+      },
+      {
+        "index": 3,
+        "name": "Webinar Promo Banner",
+        "theme": "dark",
+        "bg_color": "#0A0A0A",
+        "component_name": "WebinarBanner",
+        "layout": "Distinct event-ticket / tactical card layout. Eyebrow badge 'PAID INTENSIVE WEBINAR' in Safety Yellow pill. Title 'MIND OVER MARKET' in large Anton poster type. 5-point key takeaway checklist with checkmarks, date/time badge, limited seating tag, and 'Reserve Seat (₹999)' trigger opening Webinar Modal."
+      },
+      {
+        "index": 4,
+        "name": "Identify the Problem",
+        "theme": "light",
+        "bg_color": "#FFFDE8",
+        "component_name": "ProblemCardsSection",
+        "layout": "Crisp Paper White / Cream contrast. 3x2 interactive grid of relatable psychological pain cards ('I cut winners early & let losers run', 'I revenge trade after 11:30 AM drop', 'I freeze on breakout execution', 'I oversize positions to recover yesterday', 'I violate my stop-loss rules repeatedly', 'I feel physical dread looking at the screen'). Clickable 'That's me ✓' state with tactile counter badge and closing serif/editorial italic reflection text.",
+        "elements": ["3x2 Grid", "Interactive selection state", "Counter badge: X of 6 habits recognized", "Editorial italic punchline"]
+      },
+      {
+        "index": 5,
+        "name": "Root Cause: The Subconscious Iceberg",
+        "theme": "dark",
+        "bg_color": "#0A0A0A",
+        "component_name": "RootCauseSection",
+        "layout": "3 monumental numbered cards (01 Emotional Amygdala Hijack, 02 Dopamine Addiction to Price Action, 03 Fragile Identity Tied to Account Balance). Visual iceberg metaphor showing Strategy & Setup at top 10% above waterline, Psychological Conditioning & Trauma at bottom 90%."
+      },
+      {
+        "index": 6,
+        "name": "Why Traders Struggle (7 Reasons Bento Grid)",
+        "theme": "dark",
+        "bg_color": "#1A1A1A",
+        "component_name": "StruggleBentoGrid",
+        "layout": "Mode A Tetris Bento Grid with asymmetric spans (1 Hero tall card, 2 medium cards, 2 square cards, 2 compact stat/quote tiles). Highlights: Over-leveraging, Confirmation bias, Telegram signal poisoning, Euphoria cycle, Inability to take a loss, Decision fatigue, Lone-wolf isolation."
+      },
+      {
+        "index": 7,
+        "name": "Our Approach (Systematic Protocol)",
+        "theme": "light",
+        "bg_color": "#FFFDE8",
+        "component_name": "ApproachTimeline",
+        "layout": "Light section with horizontal 4-step progressive timeline on desktop and vertical on mobile. Animated connecting line fills with Safety Yellow as the user scrolls into view. Steps: 1. Deep Diagnostic & Behavioral Audit, 2. Neural Circuit Rewiring & Risk Playbook, 3. Live Screen Simulation & Habit Anchoring, 4. Sustained Consistency & Journal Automation."
+      },
+      {
+        "index": 8,
+        "name": "Program & Offer (Curriculum & Pricing)",
+        "theme": "dark",
+        "bg_color": "#0A0A0A",
+        "component_name": "PricingAndOfferSection",
+        "layout": "Two-column showcase: Left column details the complete 8-week curriculum, live sessions, custom journal, and private hotline. Right column is a premium glass card featuring '₹25,000' in Outfit/Anton display, Safety Yellow CTA pill button 'Apply for Diagnostic Call', installment details, and satisfaction guarantee disclaimer."
+      },
+      {
+        "index": 9,
+        "name": "Who Is This For (Direct Comparison)",
+        "theme": "dark",
+        "bg_color": "#1A1A1A",
+        "component_name": "ComparisonSection",
+        "layout": "Two equal comparison cards: Card 1 (✓ WHO IT'S FOR: Full-time or serious part-time F&O/Swing traders with established setups who struggle with discipline, emotional execution, and consistency). Card 2 (✕ WHO IT'S NOT FOR: Complete beginners looking for buy/sell tips, traders looking for guaranteed returns, gamblers)."
+      },
+      {
+        "index": 10,
+        "name": "Expected Outcomes & Measurable Milestones",
+        "theme": "light",
+        "bg_color": "#FFFDE8",
+        "component_name": "OutcomesSection",
+        "layout": "4 structured outcome cards with thin-stroke Lucide icons: Target (Rule Adherence Rate >95%), Pulse (Reduced Cortisol & Heart Rate during high volatility), Eye (Objective execution without second-guessing), Layers (Structured capital preservation & draw-down ceiling). Strict SEBI & risk disclaimer directly below."
+      },
+      {
+        "index": 11,
+        "name": "FAQ Accordion",
+        "theme": "dark",
+        "bg_color": "#0A0A0A",
+        "component_name": "FaqSection",
+        "layout": "Centered accordion container (max-w-[800px] mx-auto). Covers: 'Will you teach me a trading strategy?', 'How does 1-on-1 coaching work?', 'Is ₹25,000 worth it?', 'What if I trade F&O only?', 'What is the format of the Mind Over Market webinar?'. Smooth accordion transitions."
+      },
+      {
+        "index": 12,
+        "name": "Final CTA Band",
+        "theme": "dark",
+        "bg_color": "#1A1A1A",
+        "component_name": "FinalCtaBand",
+        "layout": "Dramatic architectural banner. Smooth steady golden line graphic returns across the background. Big Anton headline: 'STOP PAYING THE MARKET YOUR EMOTIONAL TUITION'. Prominent Safety Yellow primary button: 'Book Your Free Diagnostic Call Now'."
+      },
+      {
+        "index": 13,
+        "name": "Footer & Regulatory Disclaimer",
+        "theme": "dark",
+        "bg_color": "#0A0A0A",
+        "component_name": "FooterSection",
+        "layout": "Darkest surface with subtle borders. Navigation links, copyright ©2026 Zero to Consistency, Contact info, and mandatory SEBI Disclaimer in a distinct bordered container with min 13px text and high contrast."
+      }
+    ]
+  },
+  "navigation_and_persistent_ui": {
+    "navbar": {
+      "type": "sticky",
+      "style": "backdrop-blur-xl bg-[#0A0A0A]/85 border-b border-white/10 z-50",
+      "items": [
+        { "label": "Problem", "href": "#problem" },
+        { "label": "Approach", "href": "#approach" },
+        { "label": "Program", "href": "#program" },
+        { "label": "Webinar", "href": "#webinar" },
+        { "label": "FAQ", "href": "#faq" }
+      ],
+      "cta": "Book Call",
+      "mobile_menu": "Slide-out or dropdown with full accessibility and focus trap"
+    },
+    "mobile_sticky_bottom_bar": {
+      "trigger": "Visible on mobile screens (< 768px) once user scrolls past hero section",
+      "style": "fixed bottom-0 inset-x-0 p-3 bg-[#0A0A0A]/95 backdrop-blur-lg border-t border-white/10 flex items-center justify-between z-40 gap-3",
+      "cta_text": "Book Diagnostic Call",
+      "webinar_button": "Webinar Info"
+    },
+    "floating_whatsapp": {
+      "position": "fixed bottom-6 right-6 z-40",
+      "style": "bg-[#25D366] text-white p-3.5 rounded-full shadow-2xl hover:scale-105 transition-transform flex items-center gap-2 font-semibold text-xs tracking-wider uppercase",
+      "behavior": "Visible with direct WhatsApp link (+91 configuration ready with fallback dialog if user clicks)"
+    }
+  },
+  "modals_and_forms": {
+    "diagnostic_call_modal": {
+      "title": "Book Your 1-on-1 Trading Psychology Diagnostic Call",
+      "subtitle": "45 minutes confidential session to diagnose your behavioral leak and build your custom consistency roadmap.",
+      "fields": [
+        { "name": "fullName", "label": "Full Name", "type": "text", "required": true, "test_id": "diagnostic-input-name" },
+        { "name": "email", "label": "Email Address", "type": "email", "required": true, "test_id": "diagnostic-input-email" },
+        { "name": "phone", "label": "Phone Number (+91)", "type": "tel", "placeholder": "98765 43210", "required": true, "test_id": "diagnostic-input-phone" },
+        { "name": "experience", "label": "Trading Experience", "type": "select", "options": ["< 1 Year (Beginner)", "1 - 3 Years (Struggling)", "3 - 5 Years (Break-even)", "5+ Years (Inconsistent Pro)"], "required": true, "test_id": "diagnostic-select-experience" },
+        { "name": "tradingStyle", "label": "Primary Trading Instrument", "type": "multi_select_pills", "options": ["Nifty / BankNifty F&O", "Stock Options", "Equity Intraday", "Swing Trading", "Commodity / Currency"], "required": true, "test_id": "diagnostic-select-style" },
+        { "name": "capital", "label": "Active Trading Capital (INR)", "type": "select", "options": ["Under ₹1 Lakh", "₹1L - ₹5L", "₹5L - ₹15L", "₹15L - ₹50L", "₹50 Lakh+"], "required": true, "test_id": "diagnostic-select-capital" },
+        { "name": "challenge", "label": "Your Biggest Emotional Leak", "type": "select", "options": ["Revenge Trading & Overtrading", "Cutting Winners Too Early", "Hesitation & Fear of Pulling Trigger", "Moving Stop-Loss & Blowing Accounts", "Size Sizing Instability"], "required": true, "test_id": "diagnostic-select-challenge" },
+        { "name": "message", "label": "Brief Note on Your Worst Trading Day (Optional)", "type": "textarea", "required": false, "test_id": "diagnostic-input-message" },
+        { "name": "consent", "label": "I understand this is 1-on-1 psychology coaching, not tips or advisory services.", "type": "checkbox", "required": true, "test_id": "diagnostic-checkbox-consent" }
+      ],
+      "submit_button": "Submit Diagnostic Request",
+      "success_state": "Confirmatory checkmark, summary of application, and direct 'Add to Google Calendar' / simulated Calendly link button"
+    },
+    "webinar_registration_modal": {
+      "title": "Register for 'Mind Over Market' Intensive Webinar",
+      "badge": "PAID MASTERCLASS — ₹999",
+      "fields": [
+        { "name": "fullName", "label": "Full Name", "type": "text", "required": true, "test_id": "webinar-input-name" },
+        { "name": "email", "label": "Email Address", "type": "email", "required": true, "test_id": "webinar-input-email" },
+        { "name": "phone", "label": "WhatsApp Number (+91)", "type": "tel", "required": true, "test_id": "webinar-input-phone" },
+        { "name": "city", "label": "City / Location", "type": "text", "required": true, "test_id": "webinar-input-city" }
+      ],
+      "submit_button": "Proceed to Payment (₹999)",
+      "success_state": "Seat reserved confirmation, Telegram community link, and calendar invite button"
+    }
+  },
+  "admin_dashboard": {
+    "route": "/admin",
+    "access_control": {
+      "mock_auth": true,
+      "default_credentials": { "username": "admin", "password": "Consistency2026!" },
+      "storage_key": "zero_to_consistency_admin_session"
+    },
+    "features": [
+      "Leads Table for Diagnostic Call Bookings (Filter by date, experience, capital, status, notes)",
+      "Registrations Table for Webinar (Filter by status, payment verification, WhatsApp number)",
+      "Instant CSV Export button for both tables",
+      "Quick status toggle (New, Contacted, Diagnostic Completed, Enrolled, Dropped)",
+      "Summary metrics strip (Total Diagnostic Leads, Total Webinar Registrations, High-Capital Leads >₹5L)"
+    ],
+    "test_ids": {
+      "login_username": "admin-login-username",
+      "login_password": "admin-login-password",
+      "login_submit": "admin-login-submit",
+      "export_diagnostic_csv": "admin-export-diagnostic-csv",
+      "export_webinar_csv": "admin-export-webinar-csv",
+      "leads_table": "admin-leads-table",
+      "webinar_table": "admin-webinar-table"
+    }
+  },
+  "image_urls": [
+    {
+      "category": "psychology_and_discipline",
+      "url": "https://images.unsplash.com/photo-1523875194681-bedd468c58bf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwxfHxjaGVzcyUyMHBsYXllciUyMGZvY3VzfGVufDB8fHx8MTc5NzU5ODI0Mnww&ixlib=rb-4.1.0&q=85",
+      "description": "Master chess player calculating moves with deep tactical discipline and emotional control - use in Root Cause or Approach section",
+      "target_section": "RootCauseSection"
+    },
+    {
+      "category": "lead_coach_and_speaker",
+      "url": "https://images.unsplash.com/photo-1778692258270-bc0e80e975c0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwzfHxpbmRpYW4lMjBwcm9mZXNzaW9uYWwlMjBwb3J0cmFpdHxlbnwwfHx8fDE3OTc1OTgyNDZ8MA&ixlib=rb-4.1.0&q=85",
+      "description": "Indian behavioral trading psychologist & mentor portrait with calm confident demeanor - use in Webinar speaker badge & Offer mentor credentials",
+      "target_section": "WebinarBanner"
+    },
+    {
+      "category": "trader_introspection",
+      "url": "https://images.unsplash.com/photo-1518644730709-0835105d9daa?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODR8MHwxfHNlYXJjaHwxfHxmb2N1c2VkJTIwdHJhZGVyJTIwdGhpbmtpbmd8ZW58MHx8fHwxNzk3NTk4MjM4fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Focused professional analyzing decisions thoughtfully in an ambient office setting - use in Hero supporting visual or Problem section",
+      "target_section": "HeroSection"
+    },
+    {
+      "category": "strategic_clarity",
+      "url": "https://images.unsplash.com/photo-1571236207041-5fb70cec466e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwyfHxjaGVzcyUyMHBsYXllciUyMGZvY3VzfGVufDB8fHx8MTc5NzU5ODI0Mnww&ixlib=rb-4.1.0&q=85",
+      "description": "Hand holding key chess piece deliberate execution - use in Program & Offer section",
+      "target_section": "PricingAndOfferSection"
+    }
+  ],
+  "visual_enhancers": {
+    "svg_price_action_morph": {
+      "concept": "Hero graphic showing 2-step dynamic SVG: Left side displays erratic, jagged spikes, sharp drops and volatile swings in muted Copper and White; transitioning seamlessly on the right into an ultraclean, smooth, glowing horizontal flow line in Safety Yellow #FCD800 with subtle pulsing coordinates.",
+      "implementation": "Pure SVG path with animated dashoffset / framer-motion path animation, fully responsive."
+    },
+    "brand_kit_geometric_elements": {
+      "chunky_arrows": "Geometric bold arrows leading user focus toward key conversion targets (Hero CTA, Pricing CTA, Diagnostic Modal).",
+      "corner_arcs": "Subtle large circular arcs (stroke-width 2px, opacity 10-15%) clipped to container corners, as defined in brand kit."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Load Google Fonts 'Outfit', 'Anton', and 'Manrope' in /app/frontend/public/index.html or @import in index.css immediately so typography renders crisp.",
+    "Implement all 13 sections in exact order requested. Do not combine or skip sections.",
+    "Ensure the color palette follows the user's uploaded brand kit strictly: Safety Yellow #FCD800, Jet Black #0A0A0A, Paper White #FFFFFF, Yellow Tint #F4E9A1, Concrete #4D4D4D, Concrete Light #969696, Cream #FFFDE8, Copper #A87F66 (used for ✕ disqualifiers and chaotic lines), Night Tint #433C29, Raised Black #1A1A1A.",
+    "Sections 4 (Identify Problem), 7 (Our Approach), and 10 (Expected Outcomes) MUST be styled as light theme sections (using Cream #FFFDE8 / Paper White #FFFFFF backgrounds with Jet Black #0A0A0A text) to provide the deliberate rhythmic contrast requested in prompt.",
+    "All CTA buttons must be pill-shaped (rounded-full), bold uppercase with hover lift (-translate-y-0.5) and subtle shimmer/shine effect.",
+    "Include both Diagnostic Call Booking Modal and Webinar Registration Modal, fully functional with client-side state, backend POST integration, and success views.",
+    "Ensure backend API endpoints /api/diagnostic-leads and /api/webinar-registrations work smoothly with MongoDB persistence and CSV export in /admin.",
+    "Do NOT use red/green trading candlestick clutter or generic finance clip art. Use the provided curated image URLs and clean SVGs.",
+    "Add data-testid attributes to all inputs, buttons, cards, modals, and tables as defined in test_ids specifications."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Never center align the root app container (.App { text-align: center; } is banned).",
+    "Never apply universal 'transition: all' to avoid breaking transform animations.",
+    "Never use AI assistant emoji characters (🤖🧠💭💡🔮🎯) for icons — strictly use Lucide React icons.",
+    "Respect prefers-reduced-motion for all scroll animations and SVG draws.",
+    "Maintain high APCA / WCAG AA contrast on all buttons and text elements (Safety Yellow #FCD800 with Jet Black #0A0A0A text has stellar 14:1 contrast).",
+    "Header and overlays must NEVER have completely transparent backgrounds; use backdrop-blur with semi-opaque backgrounds."
+  ]
+}

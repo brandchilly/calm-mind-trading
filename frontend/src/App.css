@@ -1,34 +1,83 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: #0A0A0A; }
+::selection { background: #FCD800; color: #0A0A0A; }
+
+.font-display { font-family: "Outfit", sans-serif; }
+.font-poster { font-family: "Anton", sans-serif; font-weight: 400; }
+.font-body { font-family: "Manrope", sans-serif; }
+
+.landing { font-family: "Manrope", sans-serif; color: #d4d4d4; }
+
+.container-x { width: 100%; max-width: 1200px; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
+@media (min-width: 640px) { .container-x { padding-left: 2rem; padding-right: 2rem; } }
+
+.section { padding-top: 64px; padding-bottom: 64px; }
+@media (min-width: 1024px) { .section { padding-top: 112px; padding-bottom: 112px; } }
+
+.h1 { font-size: 36px; line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; }
+@media (min-width: 640px) { .h1 { font-size: 48px; } }
+@media (min-width: 1024px) { .h1 { font-size: 60px; } }
+
+.h2 { font-size: 29px; line-height: 1.15; font-weight: 700; letter-spacing: -0.015em; }
+@media (min-width: 640px) { .h2 { font-size: 36px; } }
+@media (min-width: 1024px) { .h2 { font-size: 42px; } }
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.card-dark {
+  border-radius: 1rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(16px);
+  transition: border-color .3s, box-shadow .3s, transform .3s;
+}
+.card-dark:hover { border-color: rgba(252,216,0,0.3); box-shadow: 0 0 40px -12px rgba(252,216,0,0.25); }
+
+.webinar-card {
+  background:
+    radial-gradient(ellipse at 85% 10%, rgba(252,216,0,0.16), transparent 55%),
+    linear-gradient(135deg, #1A1A1A 0%, #2a2617 60%, #433C29 100%);
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.pricing-card { box-shadow: 0 0 60px -10px rgba(252,216,0,0.35); }
+
+.final-band {
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(252,216,0,0.18), transparent 60%),
+    linear-gradient(180deg, #1A1A1A 0%, #2a2617 70%, #433C29 100%);
 }
 
-.App-link {
-    color: #61dafb;
-}
+.marker { background-image: linear-gradient(transparent 62%, rgba(252,216,0,0.65) 62%); padding: 0 2px; }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.btn-shine::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.55) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform .7s ease;
+}
+.btn-shine:hover::after { transform: translateX(120%); }
+
+.cta-glow { box-shadow: 0 0 50px -6px rgba(252,216,0,0.6); }
+
+.nav-link { position: relative; }
+.nav-link::after { content: ""; position: absolute; left: 0; bottom: -6px; height: 2px; width: 100%; background: #FCD800; transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.nav-link:hover::after { transform: scaleX(1); }
+
+.pulse-ring { transform-origin: 620px 210px; transform-box: view-box; animation: pulse 2.4s ease-out infinite 3s; opacity: 0; }
+@keyframes pulse { 0% { r: 7; opacity: .8; } 100% { r: 26; opacity: 0; } }
+
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; background: #FCD800; color: #0A0A0A; padding: 8px 16px; border-radius: 999px; font-weight: 700; }
+.skip-link:focus { left: 8px; }
+
+:focus-visible { outline: 2px solid #FCD800; outline-offset: 3px; }
+#problem :focus-visible, #approach :focus-visible, #outcomes :focus-visible { outline-color: #0A0A0A; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
