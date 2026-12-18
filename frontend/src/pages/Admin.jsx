@@ -14,7 +14,7 @@ const TABLES = {
   },
   webinar_registrations: {
     label: "Webinar Registrations",
-    cols: [["created_at", "Date"], ["full_name", "Name"], ["email", "Email"], ["phone", "Phone"], ["cta_source", "Source"]],
+    cols: [["created_at", "Date"], ["full_name", "Name"], ["email", "Email"], ["phone", "Phone"], ["experience", "Experience"], ["cta_source", "Source"]],
   },
 };
 

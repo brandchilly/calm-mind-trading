@@ -134,3 +134,6 @@ body { background: #0A0A0A; }
 .pricing-card > div { z-index: 1; }
 
 .step-enter { will-change: transform, opacity; }
+
+.date-glow { animation: dateGlow 3s ease-in-out infinite; }
+@keyframes dateGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(252,216,0,0.35); } 50% { box-shadow: 0 0 36px -4px rgba(252,216,0,0.45); } }

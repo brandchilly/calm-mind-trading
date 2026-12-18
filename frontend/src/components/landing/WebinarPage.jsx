@@ -12,17 +12,21 @@ const daysToGo = () => {
   return Math.round((new Date(y, m - 1, d) - today) / 86400000);
 };
 
-const DateBadge = () => {
+const DateBadge = ({ center = false }) => {
   const n = daysToGo();
   const note = n > 1 ? `${n} days to go` : n === 1 ? "Tomorrow" : n === 0 ? "Today" : "";
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className={`flex flex-col gap-4 ${center ? "items-center" : "items-center lg:items-start"}`}>
       <span data-testid="webinar-eyebrow" className="eyebrow-pulse inline-flex rounded-full bg-[#FCD800] px-4 py-1.5 font-body text-xs font-extrabold tracking-[0.2em] text-[#0A0A0A]">{WEBINAR.eyebrow}</span>
-      <span data-testid="webinar-date" className="inline-flex items-center gap-2 rounded-full border border-[#FCD800]/40 bg-[#FCD800]/10 px-4 py-1.5 font-body text-sm font-bold text-white">
-        <CalendarDays className="h-4 w-4 text-[#FCD800]" aria-hidden="true" />
-        {WEBINAR.date}
-        {note && <span className="text-[#FCD800]" data-testid="webinar-days-to-go">· {note}</span>}
-      </span>
+      <div data-testid="webinar-date" className="date-glow inline-flex items-center gap-4 rounded-2xl border-2 border-[#FCD800] bg-[#FCD800]/10 px-5 py-3.5 backdrop-blur sm:gap-5 sm:px-6 sm:py-4">
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#FCD800] sm:h-14 sm:w-14">
+          <CalendarDays className="h-6 w-6 text-[#0A0A0A] sm:h-7 sm:w-7" strokeWidth={2} aria-hidden="true" />
+        </span>
+        <span className="text-left">
+          <span className="block font-display text-2xl font-extrabold leading-none text-white sm:text-3xl">{WEBINAR.date}</span>
+          {note && <span className="mt-1.5 block font-body text-sm font-bold uppercase tracking-[0.14em] text-[#FCD800]" data-testid="webinar-days-to-go">{note}</span>}
+        </span>
+      </div>
     </div>
   );
 };
@@ -42,8 +46,8 @@ export const WebinarHero = ({ onRegister }) => {
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <motion.div {...fade(0)}><DateBadge /></motion.div>
-          <h1 data-testid="hero-heading" className="mt-7 font-poster text-6xl uppercase leading-[0.95] tracking-wide text-white sm:text-7xl lg:text-8xl">
-            <WordReveal text={WEBINAR.h2} delay={0.15} step={0.12} />
+          <h1 data-testid="hero-heading" className="mt-8 text-center font-poster text-5xl uppercase leading-[0.95] tracking-wide text-white sm:text-6xl lg:text-left lg:text-7xl xl:text-8xl">
+            <WordReveal text={WEBINAR.h1} delay={0.15} step={0.12} />
           </h1>
           <motion.p {...fade(0.6)} className="mt-6 max-w-xl font-display text-xl font-semibold text-[#FCD800] sm:text-2xl">{WEBINAR.sub}</motion.p>
           <motion.p {...fade(0.75)} className="mt-5 max-w-xl font-body text-[17px] leading-[1.7] text-[#d4d4d4] sm:text-lg">{WEBINAR.copy}</motion.p>
@@ -115,7 +119,7 @@ export const WebinarClosing = ({ onRegister }) => {
       </svg>
       <div className="container-x relative py-24 text-center sm:py-32">
         <Reveal className="mx-auto max-w-3xl">
-          <div className="flex justify-center"><DateBadge /></div>
+          <DateBadge center />
           <h2 data-testid="final-heading" className="mt-8 font-poster text-5xl uppercase leading-[0.95] tracking-wide text-white sm:text-6xl lg:text-7xl">
             <WordReveal text={WEBINAR.h2} step={0.12} />
           </h2>

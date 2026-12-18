@@ -110,10 +110,6 @@ export const Footer = ({ links = NAV_LINKS }) => (
             ))}
           </ul>
         </nav>}
-        <ul className="space-y-3">
-          <li><a href="#privacy" data-testid="footer-privacy-link" className="font-body text-base text-[#d4d4d4] hover:text-[#FCD800]">Privacy Policy</a></li>
-          <li><a href="#terms" data-testid="footer-terms-link" className="font-body text-base text-[#d4d4d4] hover:text-[#FCD800]">Terms & Conditions</a></li>
-        </ul>
       </div>
       <div data-testid="footer-disclaimer" className="mt-14 rounded-2xl border border-white/15 bg-white/[0.03] p-6 sm:p-8">
         <p className="font-body text-xs font-bold uppercase tracking-[0.18em] text-[#FCD800]">Disclaimer</p>

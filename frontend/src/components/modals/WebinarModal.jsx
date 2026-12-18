@@ -1,11 +1,14 @@
 import { useState } from "react";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2, Ban } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { api, errorMessage } from "@/lib/api";
 import { track } from "@/lib/analytics";
-import { Field, inputCls, PhoneInput, validateContact, modalCls } from "./fields";
+import { Field, inputCls, PhoneInput, NativeSelect, validateContact, modalCls } from "./fields";
+import { FORM_OPTIONS } from "@/data/content";
 
-const EMPTY = { full_name: "", email: "", phone: "" };
+const INELIGIBLE = ["<1 year", "1–2 years"];
+
+const EMPTY = { experience: "", full_name: "", email: "", phone: "" };
 
 export const WebinarModal = ({ open, onOpenChange }) => {
   const [f, setF] = useState(EMPTY);
@@ -22,12 +25,14 @@ export const WebinarModal = ({ open, onOpenChange }) => {
   const submit = async (ev) => {
     ev.preventDefault();
     const e = validateContact(f);
+    if (!f.experience) e.experience = "Please select your trading experience.";
     setErrors(e);
+    if (INELIGIBLE.includes(f.experience)) return;
     if (Object.keys(e).length) return;
     setStatus("loading");
     setServerError("");
     try {
-      await api.post("/webinar-registrations", { full_name: f.full_name.trim(), email: f.email.trim(), phone: f.phone, cta_source: "webinar" });
+      await api.post("/webinar-registrations", { full_name: f.full_name.trim(), email: f.email.trim(), phone: f.phone, experience: f.experience, cta_source: "webinar" });
       track("webinar_registered", { cta: "webinar" });
       setStatus("done");
     } catch (err) {
@@ -49,9 +54,18 @@ export const WebinarModal = ({ open, onOpenChange }) => {
           <form onSubmit={submit} noValidate className="space-y-5">
             <div>
               <p className="font-body text-xs font-extrabold tracking-[0.2em] text-[#FCD800]">WEBINAR</p>
-              <DialogTitle className="mt-2 pr-8 font-poster text-4xl uppercase tracking-wide">Mind Over Market</DialogTitle>
+              <DialogTitle className="mt-2 pr-8 font-poster text-4xl uppercase tracking-wide">Mind Over Market Masterclass</DialogTitle>
               <DialogDescription className="mt-2 font-body text-sm text-[#b5b5b5]">Fields marked * are required.</DialogDescription>
             </div>
+            <Field label="Years of Trading Experience" htmlFor="w-exp" required error={errors.experience}>
+              <NativeSelect id="w-exp" value={f.experience} onChange={set("experience")} options={FORM_OPTIONS.experience} testId="webinar-select-experience" />
+            </Field>
+            {INELIGIBLE.includes(f.experience) && (
+              <div role="alert" data-testid="webinar-not-eligible" className="flex items-start gap-3 rounded-xl border border-[#A87F66]/60 bg-[#A87F66]/15 p-4 font-body text-sm leading-relaxed text-[#F5D3C2]">
+                <Ban className="mt-0.5 h-5 w-5 shrink-0 text-[#E0A98F]" aria-hidden="true" />
+                <span>Sorry, you are not eligible for this masterclass. It is designed for traders with at least 2 years of trading experience.</span>
+              </div>
+            )}
             <Field label="Full Name" htmlFor="w-name" required error={errors.full_name}>
               <input id="w-name" autoComplete="name" className={inputCls} value={f.full_name} onChange={(e) => set("full_name")(e.target.value)} data-testid="webinar-input-name" />
             </Field>
@@ -62,8 +76,8 @@ export const WebinarModal = ({ open, onOpenChange }) => {
               <PhoneInput id="w-phone" value={f.phone} onChange={set("phone")} testId="webinar-input-phone" />
             </Field>
             {serverError && <p className="rounded-xl border border-[#A87F66]/50 bg-[#A87F66]/10 p-3 font-body text-sm text-[#F0B49A]" role="alert" data-testid="webinar-server-error">{serverError}</p>}
-            <button type="submit" disabled={status === "loading"} data-testid="webinar-submit-btn"
-              className="btn-shine relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-[#FCD800] px-7 py-4 font-body text-sm font-extrabold uppercase tracking-[0.08em] text-[#0A0A0A] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[#FFE433] disabled:opacity-70">
+            <button type="submit" disabled={status === "loading" || INELIGIBLE.includes(f.experience)} data-testid="webinar-submit-btn"
+              className="btn-shine relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-[#FCD800] px-7 py-4 font-body text-sm font-extrabold uppercase tracking-[0.08em] text-[#0A0A0A] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[#FFE433] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0">
               {status === "loading" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               Register for the Webinar
             </button>
