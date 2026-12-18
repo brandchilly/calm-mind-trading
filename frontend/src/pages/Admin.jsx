@@ -8,7 +8,7 @@ const TABLES = {
   diagnostic_leads: {
     label: "Diagnostic Leads",
     cols: [
-      ["created_at", "Date"], ["full_name", "Name"], ["email", "Email"], ["phone", "Phone"], ["experience", "Experience"],
+      ["created_at", "Date"], ["preferred_date", "Call Date"], ["preferred_time", "Call Time (IST)"], ["full_name", "Name"], ["email", "Email"], ["phone", "Phone"], ["experience", "Experience"],
       ["trading_style", "Style"], ["capital", "Capital"], ["challenge", "Challenge"], ["message", "Message"], ["cta_source", "Source"],
     ],
   },

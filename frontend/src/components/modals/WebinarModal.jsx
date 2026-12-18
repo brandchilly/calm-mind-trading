@@ -3,8 +3,7 @@ import { CheckCircle2, Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { api, errorMessage } from "@/lib/api";
 import { track } from "@/lib/analytics";
-import { Field, inputCls, PhoneInput, validateContact } from "./fields";
-import { modalCls } from "./DiagnosticModal";
+import { Field, inputCls, PhoneInput, validateContact, modalCls } from "./fields";
 
 const EMPTY = { full_name: "", email: "", phone: "" };
 

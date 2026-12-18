@@ -40,6 +40,8 @@ export const NativeSelect = ({ id, value, onChange, options, testId }) => (
   </select>
 );
 
+export const modalCls = "max-h-[92vh] w-[calc(100%-1.5rem)] max-w-xl overflow-y-auto overflow-x-hidden rounded-3xl border border-white/10 bg-[#141414] p-5 text-white sm:p-9 [&>*]:min-w-0 grid-cols-1 [&>button]:text-white [&>button]:opacity-80";
+
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const PHONE_RE = /^[6-9]\d{9}$/;
 

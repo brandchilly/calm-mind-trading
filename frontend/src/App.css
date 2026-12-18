@@ -81,3 +81,56 @@ body { background: #0A0A0A; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* motion upgrades */
+.spin-slow { animation: spin 70s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.float-dot { opacity: 0; animation: floatDot 9s ease-in-out infinite; }
+@keyframes floatDot {
+  0% { opacity: 0; transform: translate(0, 0) scale(.6); }
+  30% { opacity: .55; }
+  70% { opacity: .35; }
+  100% { opacity: 0; transform: translate(30px, -90px) scale(1.2); }
+}
+
+.cta-pulse { animation: ctaPulse 2.6s ease-in-out infinite; }
+@keyframes ctaPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(252,216,0,0.55); }
+  50% { box-shadow: 0 0 0 14px rgba(252,216,0,0); }
+}
+
+.eyebrow-pulse { animation: eyebrowPulse 2.4s ease-in-out infinite; }
+@keyframes eyebrowPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(252,216,0,.5); } 50% { box-shadow: 0 0 0 8px rgba(252,216,0,0); } }
+
+.trace-glow { stroke-dasharray: 0.06 0.94; animation: trace 5s linear infinite 3s; opacity: 0; filter: blur(2px); }
+@keyframes trace { 0% { stroke-dashoffset: 1; opacity: .8; } 100% { stroke-dashoffset: 0; opacity: .8; } }
+
+.bob { animation: bob 5s ease-in-out infinite; }
+.bob-deep { animation: bob 5s ease-in-out infinite .4s; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+.dash-move { animation: dashMove 1.6s linear infinite; }
+@keyframes dashMove { to { stroke-dashoffset: -24; } }
+
+.arrow-nudge { animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+
+.card-dark, .card-light { position: relative; }
+.card-dark::before, .card-light::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  transition: opacity .4s;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(252,216,0,0.14), transparent 60%);
+}
+.card-light::before { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(252,216,0,0.35), transparent 60%); }
+.card-dark:hover::before, .card-light:hover::before { opacity: 1; }
+.card-dark > *, .card-light > * { position: relative; }
+
+.conic-spin {
+  position: absolute; inset: -60%; z-index: 0;
+  background: conic-gradient(from 0deg, #FCD800, rgba(252,216,0,0.15) 25%, #A87F66 50%, rgba(252,216,0,0.15) 75%, #FCD800);
+  animation: spin 6s linear infinite;
+}
+.pricing-card > div { z-index: 1; }
+
+.step-enter { will-change: transform, opacity; }

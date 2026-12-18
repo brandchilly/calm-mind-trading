@@ -29,7 +29,10 @@ ADMIN_PASSWORD = os.environ['ADMIN_PASSWORD']
 SESSION_HOURS = 12
 
 INDEXES: dict[str, list[IndexModel]] = {
-    "diagnostic_leads": [IndexModel([("created_at", DESCENDING)], name="created_at_desc")],
+    "diagnostic_leads": [
+        IndexModel([("created_at", DESCENDING)], name="created_at_desc"),
+        IndexModel([("preferred_date", ASCENDING), ("preferred_time", ASCENDING)], name="slot"),
+    ],
     "webinar_registrations": [IndexModel([("created_at", DESCENDING)], name="created_at_desc")],
     "admin_sessions": [
         IndexModel([("token", ASCENDING)], name="token", unique=True),
@@ -63,6 +66,9 @@ class BaseDocument(BaseModel):
 
 
 PHONE_RE = re.compile(r"^[6-9]\d{9}$")
+IST = timezone(timedelta(hours=5, minutes=30))
+SLOT_TIMES = ["10:00", "11:00", "12:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00"]
+BOOKING_DAYS = 45
 
 
 def normalize_phone(v: str) -> str:
@@ -101,6 +107,8 @@ class ContactIn(BaseModel):
 
 
 class DiagnosticLeadIn(ContactIn):
+    preferred_date: str
+    preferred_time: str
     experience: Experience
     trading_style: List[Style] = Field(min_length=1)
     capital: Capital
@@ -108,6 +116,25 @@ class DiagnosticLeadIn(ContactIn):
     message: Optional[str] = Field(default="", max_length=2000)
     consent: bool
     cta_source: Optional[str] = Field(default="", max_length=40)
+
+    @field_validator("preferred_time")
+    @classmethod
+    def check_time(cls, v: str) -> str:
+        if v not in SLOT_TIMES:
+            raise ValueError("Please choose an available time slot")
+        return v
+
+    @field_validator("preferred_date")
+    @classmethod
+    def check_date(cls, v: str) -> str:
+        try:
+            d = datetime.strptime(v, "%Y-%m-%d").date()
+        except ValueError:
+            raise ValueError("Please choose a valid date")
+        today = datetime.now(IST).date()
+        if d < today or d > today + timedelta(days=BOOKING_DAYS) or d.weekday() == 6:
+            raise ValueError("Please choose an available date")
+        return v
 
     @field_validator("consent")
     @classmethod
@@ -121,7 +148,19 @@ class WebinarIn(ContactIn):
     cta_source: Optional[str] = Field(default="", max_length=40)
 
 
-class DiagnosticLead(BaseDocument, DiagnosticLeadIn):
+class DiagnosticLead(BaseDocument):
+    full_name: str
+    email: str
+    phone: str
+    preferred_date: str = ""
+    preferred_time: str = ""
+    experience: str
+    trading_style: List[str]
+    capital: str
+    challenge: str
+    message: Optional[str] = ""
+    consent: bool
+    cta_source: Optional[str] = ""
     created_at: str
 
 
@@ -155,8 +194,27 @@ async def public_config():
     }
 
 
+@api_router.get("/booking-slots")
+async def booking_slots():
+    today = datetime.now(IST).date().isoformat()
+    docs = await db.diagnostic_leads.find(
+        {"preferred_date": {"$gte": today}}, {"_id": 0, "preferred_date": 1, "preferred_time": 1}
+    ).to_list(2000)
+    return {
+        "times": SLOT_TIMES,
+        "days_ahead": BOOKING_DAYS,
+        "booked": [f"{d['preferred_date']} {d['preferred_time']}" for d in docs],
+    }
+
+
 @api_router.post("/diagnostic-leads", status_code=201)
 async def create_lead(payload: DiagnosticLeadIn):
+    slot_dt = datetime.strptime(f"{payload.preferred_date} {payload.preferred_time}", "%Y-%m-%d %H:%M").replace(tzinfo=IST)
+    if slot_dt <= datetime.now(IST):
+        raise HTTPException(status_code=422, detail="That time has already passed. Please choose another slot.")
+    taken = await db.diagnostic_leads.find_one({"preferred_date": payload.preferred_date, "preferred_time": payload.preferred_time})
+    if taken:
+        raise HTTPException(status_code=409, detail="This slot was just booked. Please go back and pick another time.")
     lead = DiagnosticLead(**payload.model_dump(), created_at=now_iso())
     res = await db.diagnostic_leads.insert_one(lead.to_mongo())
     return {"id": str(res.inserted_id), "ok": True}
@@ -199,7 +257,7 @@ async def admin_logout(authorization: str = Header(default="")):
 
 
 COLLECTIONS = {
-    "diagnostic_leads": (DiagnosticLead, ["created_at", "full_name", "email", "phone", "experience",
+    "diagnostic_leads": (DiagnosticLead, ["created_at", "preferred_date", "preferred_time", "full_name", "email", "phone", "experience",
                                           "trading_style", "capital", "challenge", "message", "consent", "cta_source"]),
     "webinar_registrations": (WebinarRegistration, ["created_at", "full_name", "email", "phone", "cta_source"]),
 }

@@ -1,7 +1,9 @@
 import { Target, HeartPulse, Eye, Layers, Info, Plus, Minus } from "lucide-react";
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { OUTCOMES, FAQ, FINAL, FOOTER, NAV_LINKS } from "@/data/content";
+import { motion, useReducedMotion } from "framer-motion";
 import { Reveal, SectionHead, CtaButton } from "./shared";
+import { WordReveal } from "./motion";
 
 const O_ICONS = [Target, HeartPulse, Eye, Layers];
 
@@ -13,12 +15,12 @@ export const Outcomes = () => (
         {OUTCOMES.items.map((o, i) => {
           const Icon = O_ICONS[i];
           return (
-            <Reveal key={o.title} delay={i * 0.08} data-testid={`outcome-card-${i}`} className="rounded-2xl border border-[#0A0A0A]/10 bg-white p-7 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgba(10,10,10,0.25)]">
+            <Reveal key={o.title} delay={i * 0.08} data-testid={`outcome-card-${i}`} className="card-light group relative overflow-hidden rounded-2xl border border-[#0A0A0A]/10 bg-white p-7 transition-[transform,box-shadow] duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_-20px_rgba(10,10,10,0.3)]">
               <div className="flex items-center justify-between">
-                <span className="grid h-12 w-12 place-items-center rounded-full bg-[#FCD800]">
+                <span className="grid h-12 w-12 place-items-center rounded-full bg-[#FCD800] transition-transform duration-500 group-hover:rotate-[360deg]">
                   <Icon className="h-5 w-5 text-[#0A0A0A]" strokeWidth={1.75} aria-hidden="true" />
                 </span>
-                <span className="font-poster text-3xl text-[#0A0A0A]/15" aria-hidden="true">{i + 1}</span>
+                <span className="font-poster text-3xl text-[#0A0A0A]/15 transition-colors duration-300 group-hover:text-[#0A0A0A]/60" aria-hidden="true">{i + 1}</span>
               </div>
               <h3 className="mt-7 font-display text-xl font-bold leading-snug text-[#0A0A0A]">{o.title}</h3>
               <p className="mt-3 font-body text-base leading-[1.7] text-[#4D4D4D]">{o.desc}</p>
@@ -60,33 +62,44 @@ export const Faq = () => (
   </section>
 );
 
-export const FinalCta = ({ onBook }) => (
+const CALM = "M0 80 C 120 20, 200 140, 300 70 S 450 95, 600 80 S 1000 79, 1200 80";
+
+export const FinalCta = ({ onBook }) => {
+  const reduce = useReducedMotion();
+  return (
   <section id="final-cta" data-testid="final-cta-section" className="final-band relative overflow-hidden">
     <svg className="pointer-events-none absolute inset-x-0 bottom-0 h-32 w-full" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 80 C 200 78, 400 82, 600 80 S 1000 79, 1200 80" stroke="#FCD800" strokeOpacity="0.35" strokeWidth="2" fill="none" />
-      <path d="M0 110 C 300 108, 900 112, 1200 110" stroke="#FCD800" strokeOpacity="0.12" strokeWidth="1" fill="none" />
+      <motion.path d={CALM} stroke="#FCD800" strokeOpacity="0.45" strokeWidth="2" fill="none"
+        initial={reduce ? false : { pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 2.4, ease: "easeInOut" }} />
+      <path d="M0 110 C 300 108, 900 112, 1200 110" stroke="#FCD800" strokeOpacity="0.12" strokeWidth="1" fill="none" className="dash-move" strokeDasharray="8 10" />
+      {!reduce && (
+        <circle r="5" fill="#FCD800">
+          <animateMotion dur="7s" repeatCount="indefinite" path={CALM} />
+        </circle>
+      )}
     </svg>
     <div className="container-x relative py-24 text-center sm:py-32 lg:py-36">
       <Reveal className="mx-auto max-w-4xl">
-        <h2 data-testid="final-heading" className="h2 font-display text-white">{FINAL.h2}</h2>
+        <h2 data-testid="final-heading" className="h2 font-display text-white"><WordReveal text={FINAL.h2} /></h2>
         <p className="mt-6 font-body text-lg font-semibold text-[#FCD800] sm:text-xl">{FINAL.sub}</p>
         <p className="mx-auto mt-5 max-w-2xl font-body text-[17px] leading-[1.7] text-[#d4d4d4]">{FINAL.copy}</p>
         <div className="mt-12">
-          <CtaButton cta="final" size="lg" className="cta-glow" onClick={onBook} testId="final-book-call-btn">{FINAL.cta}</CtaButton>
+          <CtaButton cta="final" size="lg" className="cta-glow cta-pulse" onClick={onBook} testId="final-book-call-btn">{FINAL.cta}</CtaButton>
         </div>
       </Reveal>
     </div>
   </section>
-);
+  );
+};
 
 export const Footer = () => (
   <footer data-testid="site-footer" className="bg-[#070707] pb-28 pt-20 md:pb-16">
     <div className="container-x">
       <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
         <div>
-          <p className="flex items-center gap-2.5 font-poster text-2xl uppercase tracking-wide text-white">
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-[#FCD800] text-sm text-[#0A0A0A]" aria-hidden="true">0</span>
-            Zero to Consistency
+          <p className="flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight text-white">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-[#FCD800] text-base font-extrabold text-[#0A0A0A]" aria-hidden="true">0</span>
+            <span>Zero to <span className="text-[#FCD800]">Consistency</span></span>
           </p>
           <p className="mt-4 max-w-sm font-body text-base text-[#b5b5b5]">Trading Psychology Coaching</p>
         </div>

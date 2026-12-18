@@ -82,6 +82,15 @@ export const HeroVisual = () => {
         {!reduce && (
           <circle cx={W - 20} cy={MID - 40} r="7" fill="none" stroke="#FCD800" className="pulse-ring" />
         )}
+        {!reduce && (
+          <circle r="4" fill="#FFFFFF" opacity="0">
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="5s" begin="3s" repeatCount="indefinite" />
+            <animateMotion dur="5s" begin="3s" repeatCount="indefinite" path={PATH} />
+          </circle>
+        )}
+        {!reduce && (
+          <path d={PATH} fill="none" stroke="#FCD800" strokeOpacity="0.5" strokeWidth="6" strokeLinecap="round" className="trace-glow" pathLength="1" />
+        )}
         <text x="24" y="40" fill="#A87F66" fontSize="12" fontFamily="Manrope" fontWeight="700" letterSpacing="3">NOISE</text>
         <text x={W - 24} y="40" fill="#FCD800" fontSize="12" fontFamily="Manrope" fontWeight="700" letterSpacing="3" textAnchor="end">CLARITY</text>
       </svg>
