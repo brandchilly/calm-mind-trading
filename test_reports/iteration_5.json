@@ -1,0 +1,32 @@
+{
+  "summary": "Every requested check passes. BACKEND: 53/53 pytest tests pass. POST /api/webinar-registrations with experience_years returns 422 when it is missing, for 0, 1, 1.5, 1.99 and -3, for 61, 100 and 'abc', and for the old string field 'experience' alone. It returns 201 for 2, 3.5, 60 and '10' (a numeric string is converted to a number), and the value is saved. Rejected registrations are not saved. Admin list and CSV have experience_years (CSV header created_at,full_name,email,phone,experience_years,cta_source). FRONTEND: webinar-date appears twice (hero and closing band) and reads '26 December 2026' at 24px on 1440 (badge 315x80) and 20px on 390/360 (badge 260x64). It is smaller than before (30px) and still clear. No horizontal scroll at 1440, 390 or 360. Modal field order: name, email, phone (tel), experience (input type=number, not a select). An empty submit shows 'Please enter your years of trading experience.' Values 0, 1 and 1.5 show webinar-not-eligible and disable the submit button. 10 at 1440 and 2 at 390 registered and showed the exact success text. 61 is blocked client-side. /admin Webinar Registrations shows the 'Experience (yrs)' column with values 2 and 10.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "WebinarModal", "issue": "Field errors are still only recomputed on submit. After an empty submit, typing 1.5 shows 'Please enter your years of trading experience.' and the not-eligible alert together. This was reported in iterations 3 and 4 and is still open.", "selector": "[data-testid=webinar-input-experience]", "priority": "LOW"},
+      {"component": "WebinarModal", "issue": "Entering a value over 60 (e.g. 61) shows the generic 'Please enter your years of trading experience.' even though the user did enter a value. A specific message would be clearer, e.g. 'Please enter a value between 0 and 60.'", "selector": "[data-testid=webinar-input-experience]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Registration source tracking", "issue": "cta_source is always 'webinar' (carried over).", "affected_selectors": ["nav-register-btn", "final-register-btn", "mobile-bar-book-call-btn"]}
+    ],
+    "design_issues": [
+      {"screen": "Webinar modal", "issues": ["The browser's default white number spinner arrows show inside the dark input. Consider hiding them (appearance: textfield / ::-webkit-inner-spin-button { display:none })."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_webinar_eligibility.py", "/app/backend/tests/test_ztc_api.py", "/app/test_reports/pytest/pytest_results_iter5.xml"],
+  "action_items": [
+    "Clear errors.experience (and other field errors) in WebinarModal when that field changes.",
+    "Optional: show a specific out-of-range message for experience over 60.",
+    "Optional: hide the native number spinner on the experience input."
+  ],
+  "critical_code_review_comments": [
+    "WebinarModal sets errors.experience and then returns early when the value is ineligible, so the stale error shows together with the not-eligible alert.",
+    "The '< 2' threshold is written twice, in the frontend (isIneligible) and the backend (WebinarIn.eligible). Keep them in sync."
+  ],
+  "updated_files": ["/app/backend/tests/test_webinar_eligibility.py (rewritten for numeric experience_years)", "/app/backend/tests/test_ztc_api.py (webinar payload now uses experience_years: 5)"],
+  "success_rate": {"backend": "100%", "frontend": "100% of requested checks"},
+  "seed_data_creation": "Pytest registrations were deleted by id in teardown. The UI rows t5_ui_10@test.example and t5_ui_2@test.example were deleted by their exact emails through mongosh. webinar_registrations has 0 rows again.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Experience is now a numeric input, experience_years (float, 2 to 60 inclusive is eligible). Playwright fill() of letters into this type=number input throws an error; use press_sequentially for numbers. There is no delete API; clean up through mongosh by exact email or id."
+}
