@@ -31,6 +31,8 @@ export const NOT_FOR = {
 
 export const WEBINAR = {
   eyebrow: "WEBINAR",
+  date: "26 December 2026",
+  dateISO: "2026-12-26",
   h2: "MIND OVER MARKET",
   sub: "Master Your Mindset Before You Enter Your Next Trade.",
   copy:

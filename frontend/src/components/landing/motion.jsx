@@ -60,13 +60,13 @@ export const useSpotlight = () => {
 
 const BAND_ITEMS = [...HERO.highlights, "Mind Over Market"];
 
-export const MarqueeBand = () => {
+export const MarqueeBand = ({ items = BAND_ITEMS }) => {
   const reduce = useReducedMotion();
   return (
     <div className="relative z-10 -my-6 overflow-hidden py-6" aria-hidden="true" data-testid="marquee-band">
       <div className="-rotate-[1.5deg] scale-[1.03] border-y-2 border-[#0A0A0A] bg-[#FCD800] py-4">
         <Marquee speed={45} autoFill play={!reduce}>
-          {BAND_ITEMS.map((t) => (
+          {items.map((t) => (
             <span key={t} className="mx-8 inline-flex items-center gap-8 font-poster text-2xl uppercase tracking-wide text-[#0A0A0A] sm:text-3xl">
               {t}
               <Sparkle className="h-5 w-5 fill-[#0A0A0A]" strokeWidth={0} />

@@ -15,13 +15,13 @@ export const useScrolledPastHero = () => {
   return past;
 };
 
-export const MobileBar = ({ visible, onBook }) => (
+export const MobileBar = ({ visible, onBook, label = "Book Diagnostic Call" }) => (
   <div
     data-testid="mobile-sticky-bar"
     aria-hidden={!visible}
     className={`fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0A0A0A]/95 p-3 backdrop-blur-lg transition-transform duration-300 md:hidden ${visible ? "translate-y-0" : "translate-y-full"}`}
   >
-    <CtaButton cta="mobile-bar" className="w-full" onClick={onBook} testId="mobile-bar-book-call-btn">Book Diagnostic Call</CtaButton>
+    <CtaButton cta="mobile-bar" className="w-full" onClick={onBook} testId="mobile-bar-book-call-btn">{label}</CtaButton>
   </div>
 );
 

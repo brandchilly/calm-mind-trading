@@ -92,10 +92,10 @@ export const FinalCta = ({ onBook }) => {
   );
 };
 
-export const Footer = () => (
+export const Footer = ({ links = NAV_LINKS }) => (
   <footer data-testid="site-footer" className="bg-[#070707] pb-28 pt-20 md:pb-16">
     <div className="container-x">
-      <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
+      <div className={`grid gap-10 ${links.length ? "md:grid-cols-[1.5fr_1fr_1fr]" : "md:grid-cols-[2fr_1fr]"}`}>
         <div>
           <p className="flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight text-white">
             <span className="grid h-9 w-9 place-items-center rounded-full bg-[#FCD800] text-base font-extrabold text-[#0A0A0A]" aria-hidden="true">0</span>
@@ -103,13 +103,13 @@ export const Footer = () => (
           </p>
           <p className="mt-4 max-w-sm font-body text-base text-[#b5b5b5]">Trading Psychology Coaching</p>
         </div>
-        <nav aria-label="Footer">
+        {links.length > 0 && <nav aria-label="Footer">
           <ul className="space-y-3">
-            {NAV_LINKS.map((l) => (
+            {links.map((l) => (
               <li key={l.href}><a href={l.href} data-testid={`footer-link-${l.label.toLowerCase()}`} className="font-body text-base text-[#d4d4d4] hover:text-[#FCD800]">{l.label}</a></li>
             ))}
           </ul>
-        </nav>
+        </nav>}
         <ul className="space-y-3">
           <li><a href="#privacy" data-testid="footer-privacy-link" className="font-body text-base text-[#d4d4d4] hover:text-[#FCD800]">Privacy Policy</a></li>
           <li><a href="#terms" data-testid="footer-terms-link" className="font-body text-base text-[#d4d4d4] hover:text-[#FCD800]">Terms & Conditions</a></li>

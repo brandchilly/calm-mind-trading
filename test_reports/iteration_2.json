@@ -1,0 +1,38 @@
+{
+  "summary": "Tested the new 6-step Diagnostic Funnel end to end on desktop (1440/1920) and mobile (360). Tested booking-slots and lead APIs with date/time validation, 409 on double booking, admin columns and CSV, the webinar modal, the logo, pricing count-up and layout at 360/390/768/1024/1440. Everything requested works except: (1) a race condition lets two people book the same slot, (2) the mobile submit button still says 'Book Your Diagnostic Call' instead of 'Submit', (3) after a 409 the old time stays selected.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/diagnostic-leads", "issue": "Double-booking race: the code checks the slot with find_one and then inserts, and the 'slot' index (preferred_date, preferred_time) is not unique. 10 concurrent POSTs for the same slot returned 201 twice (codes [409,409,409,201,201,409,...]). Fix: make the index unique (a partial filter on preferred_date being a non-empty string keeps old leads without a date working), then catch DuplicateKeyError and return 409.", "priority": "HIGH"}
+    ],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "DiagnosticFunnel submit button (mobile)", "issue": "The requirement says the button shows 'Submit' on mobile. The code always renders 'Book Your Diagnostic Call'. At 360px it wraps to 3 lines and is 88px tall.", "selector": "[data-testid='diagnostic-submit-btn']", "priority": "MEDIUM"},
+      {"component": "DiagnosticFunnel 409 recovery", "issue": "After a 409, loadSlots() hides the taken time, but f.time is still set to it. When the user clicks 'Choose another time', Next is enabled with no visible time selected, and continuing hits 409 again. Clear time (set('time')('')) on 409.", "selector": "[data-testid='funnel-change-slot-btn']", "priority": "MEDIUM"},
+      {"component": "ContactStep consent error", "issue": "The 'Please confirm to continue.' error stays visible after the checkbox is ticked, until the next submit. Errors are only recalculated on submit.", "selector": "[data-testid='diagnostic-checkbox-consent']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Funnel step 5 (mobile)", "issues": ["7 options plus min-h-[520px] push Next below the fold at 360x740. Acceptable because the modal scrolls and the options auto-advance."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_booking_funnel.py", "/app/backend/tests/test_ztc_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Prevent double booking: add a unique (partial) index on preferred_date+preferred_time and handle DuplicateKeyError -> 409",
+    "Show 'Submit' on the mobile submit button, e.g. <span className='sm:hidden'>Submit</span><span className='hidden sm:inline'>Book Your Diagnostic Call</span>",
+    "On a 409 response, clear the selected time so the user must pick a new one",
+    "Clear the consent error when the checkbox is ticked (optional)"
+  ],
+  "critical_code_review_comments": [
+    "server.py create_lead: the check-then-insert is not atomic and there is no unique constraint, so concurrent requests can double-book (confirmed).",
+    "DiagnosticFunnel pick(): the setTimeout(go(stepIdx+1)) uses stepIdx from a closure. Double-clicking two options quickly is fine, but a click followed by Back within 280ms can still advance. Low risk.",
+    "booking-slots returns every future booking with no limit beyond to_list(2000). Fine for an MVP."
+  ],
+  "updated_files": ["/app/backend/tests/test_booking_funnel.py (new)", "/app/backend/tests/test_ztc_api.py (lead_payload now includes a free preferred_date/time; CSV header assertion updated for the new columns)"],
+  "success_rate": {"backend": "100% (35/35 pytest); concurrency race found separately", "frontend": "~90% (all flows work; mobile Submit label missing; stale time after 409)"},
+  "seed_data_creation": "None kept. All test leads (@test.example, TEST_ names) were deleted by id or exact email afterwards; 0 remain.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Verified: all 5 CTAs open the funnel, and the mobile bar is hidden (translate-y-full) at the top and shows after scrolling. Step indicator works. Calendar disables past dates, Sundays, fully booked or past days and anything after today+45 (Feb 1 2027 was the last enabled date on Dec 18). Time slots hide booked times and today's slots within 60 min of now. Steps 2/3/5 auto-advance; step 4 multi-select needs at least 1 choice; Back keeps answers; validation messages show; success text is exact; the slot summary is correct; a booked slot disappears; the 409 message and 'Choose another time' work. Admin shows Call Date / Call Time (IST), and the CSV has preferred_date/preferred_time. pricing-amount ends at ₹25,000. Webinar modal opens. Logo is Outfit 700 with 'Consistency' in yellow. No horizontal scroll at any width (decorative SVGs extend past the viewport but are clipped). No console errors apart from the expected 409. The pytest helpers pick free slots 25-45 days ahead to avoid real near-term bookings."
+}

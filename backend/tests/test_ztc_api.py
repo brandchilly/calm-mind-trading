@@ -15,8 +15,23 @@ ADMIN = {"username": "admin", "password": "ZtC-Calm-Trader-2026"}
 CREATED = {"diagnostic_leads": [], "webinar_registrations": []}
 
 
+def _free_slot():
+    # pick a free bookable slot far ahead so tests don't block near-term real slots
+    from datetime import datetime, timedelta, timezone
+    s = requests.get(f"{API}/booking-slots").json()
+    today = datetime.now(timezone(timedelta(hours=5, minutes=30))).date()
+    for off in range(25, 45):
+        d = today + timedelta(days=off)
+        if d.weekday() == 6:
+            continue
+        for t in s["times"]:
+            if f"{d.isoformat()} {t}" not in s["booked"]:
+                return d.isoformat(), t
+
+
 def lead_payload(**kw):
-    p = {
+    d, t = _free_slot()
+    p = {"preferred_date": d, "preferred_time": t,
         "full_name": "TEST_Lead User", "email": "lead@test.example", "phone": "9876543210",
         "experience": "1–2 years", "trading_style": ["Intraday", "F&O"], "capital": "₹2–10 lakh",
         "challenge": "FOMO", "message": "TEST msg", "consent": True, "cta_source": "hero",
@@ -120,7 +135,8 @@ def test_export_csv(token, name):
     assert "text/csv" in r.headers["content-type"]
     assert f'{name}.csv' in r.headers["content-disposition"]
     text = r.content.decode("utf-8-sig")
-    assert text.splitlines()[0].startswith("created_at,full_name,email,phone")
+    expected = "created_at,preferred_date,preferred_time,full_name" if name == "diagnostic_leads" else "created_at,full_name,email,phone"
+    assert text.splitlines()[0].startswith(expected)
 
 
 def test_logout_invalidates():

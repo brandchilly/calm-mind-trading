@@ -16,6 +16,7 @@ from fastapi.responses import StreamingResponse
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, BeforeValidator, ConfigDict, EmailStr, Field, field_validator
 from pymongo import ASCENDING, DESCENDING, IndexModel
+from pymongo.errors import DuplicateKeyError
 from starlette.middleware.cors import CORSMiddleware
 
 ROOT_DIR = Path(__file__).parent
@@ -31,7 +32,8 @@ SESSION_HOURS = 12
 INDEXES: dict[str, list[IndexModel]] = {
     "diagnostic_leads": [
         IndexModel([("created_at", DESCENDING)], name="created_at_desc"),
-        IndexModel([("preferred_date", ASCENDING), ("preferred_time", ASCENDING)], name="slot"),
+        IndexModel([("preferred_date", ASCENDING), ("preferred_time", ASCENDING)], name="slot_unique", unique=True,
+                   partialFilterExpression={"preferred_date": {"$type": "string", "$gt": ""}}),
     ],
     "webinar_registrations": [IndexModel([("created_at", DESCENDING)], name="created_at_desc")],
     "admin_sessions": [
@@ -216,7 +218,10 @@ async def create_lead(payload: DiagnosticLeadIn):
     if taken:
         raise HTTPException(status_code=409, detail="This slot was just booked. Please go back and pick another time.")
     lead = DiagnosticLead(**payload.model_dump(), created_at=now_iso())
-    res = await db.diagnostic_leads.insert_one(lead.to_mongo())
+    try:
+        res = await db.diagnostic_leads.insert_one(lead.to_mongo())
+    except DuplicateKeyError:
+        raise HTTPException(status_code=409, detail="This slot was just booked. Please go back and pick another time.")
     return {"id": str(res.inserted_id), "ok": True}
 
 

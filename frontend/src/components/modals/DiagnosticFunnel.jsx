@@ -144,7 +144,7 @@ export const DiagnosticFunnel = ({ open, onOpenChange, source, calendlyUrl }) =>
     } catch (err) {
       setServerError(errorMessage(err));
       setStatus("idle");
-      if (err?.response?.status === 409) loadSlots();
+      if (err?.response?.status === 409) { set("time")(""); loadSlots(); }
     }
   };
 
@@ -202,7 +202,7 @@ export const DiagnosticFunnel = ({ open, onOpenChange, source, calendlyUrl }) =>
               <button type="button" onClick={onPrimary} disabled={!canNext || status === "loading"} data-testid={step.key === "contact" ? "diagnostic-submit-btn" : "funnel-next-btn"}
                 className="btn-shine relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-[#FCD800] px-7 py-3.5 font-body text-sm font-extrabold uppercase tracking-[0.08em] text-[#0A0A0A] transition-[transform,background-color,opacity] hover:-translate-y-0.5 hover:bg-[#FFE433] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0">
                 {status === "loading" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                {step.key === "contact" ? "Book Your Diagnostic Call" : "Next"}
+                {step.key === "contact" ? <><span className="sm:hidden">Submit</span><span className="hidden sm:inline">Book Your Diagnostic Call</span></> : "Next"}
                 {step.key !== "contact" && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
               </button>
             </div>
