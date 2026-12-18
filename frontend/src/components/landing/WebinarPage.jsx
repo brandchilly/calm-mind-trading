@@ -18,13 +18,13 @@ const DateBadge = ({ center = false }) => {
   return (
     <div className={`flex flex-col gap-4 ${center ? "items-center" : "items-center lg:items-start"}`}>
       <span data-testid="webinar-eyebrow" className="eyebrow-pulse inline-flex rounded-full bg-[#FCD800] px-4 py-1.5 font-body text-xs font-extrabold tracking-[0.2em] text-[#0A0A0A]">{WEBINAR.eyebrow}</span>
-      <div data-testid="webinar-date" className="date-glow inline-flex items-center gap-4 rounded-2xl border-2 border-[#FCD800] bg-[#FCD800]/10 px-5 py-3.5 backdrop-blur sm:gap-5 sm:px-6 sm:py-4">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#FCD800] sm:h-14 sm:w-14">
-          <CalendarDays className="h-6 w-6 text-[#0A0A0A] sm:h-7 sm:w-7" strokeWidth={2} aria-hidden="true" />
+      <div data-testid="webinar-date" className="date-glow inline-flex items-center gap-3 rounded-2xl border-2 border-[#FCD800] bg-[#FCD800]/10 px-4 py-2.5 backdrop-blur sm:gap-4 sm:px-5 sm:py-3">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#FCD800] sm:h-11 sm:w-11">
+          <CalendarDays className="h-5 w-5 text-[#0A0A0A]" strokeWidth={2} aria-hidden="true" />
         </span>
         <span className="text-left">
-          <span className="block font-display text-2xl font-extrabold leading-none text-white sm:text-3xl">{WEBINAR.date}</span>
-          {note && <span className="mt-1.5 block font-body text-sm font-bold uppercase tracking-[0.14em] text-[#FCD800]" data-testid="webinar-days-to-go">{note}</span>}
+          <span className="block font-display text-xl font-extrabold leading-none text-white sm:text-2xl">{WEBINAR.date}</span>
+          {note && <span className="mt-1 block font-body text-xs font-bold uppercase tracking-[0.14em] text-[#FCD800]" data-testid="webinar-days-to-go">{note}</span>}
         </span>
       </div>
     </div>

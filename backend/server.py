@@ -147,13 +147,13 @@ class DiagnosticLeadIn(ContactIn):
 
 
 class WebinarIn(ContactIn):
-    experience: Experience
+    experience_years: float = Field(le=60)
     cta_source: Optional[str] = Field(default="", max_length=40)
 
-    @field_validator("experience")
+    @field_validator("experience_years")
     @classmethod
-    def eligible(cls, v: str) -> str:
-        if v not in ("2–5 years", "5+ years"):
+    def eligible(cls, v: float) -> float:
+        if v < 2:
             raise ValueError("This masterclass is for traders with at least 2 years of trading experience")
         return v
 
@@ -178,7 +178,7 @@ class WebinarRegistration(BaseDocument):
     full_name: str
     email: str
     phone: str
-    experience: str = ""
+    experience_years: Optional[float] = None
     cta_source: Optional[str] = ""
     created_at: str
 
@@ -277,7 +277,7 @@ async def admin_logout(authorization: str = Header(default="")):
 COLLECTIONS = {
     "diagnostic_leads": (DiagnosticLead, ["created_at", "preferred_date", "preferred_time", "full_name", "email", "phone", "experience",
                                           "trading_style", "capital", "challenge", "message", "consent", "cta_source"]),
-    "webinar_registrations": (WebinarRegistration, ["created_at", "full_name", "email", "phone", "experience", "cta_source"]),
+    "webinar_registrations": (WebinarRegistration, ["created_at", "full_name", "email", "phone", "experience_years", "cta_source"]),
 }
 
 
