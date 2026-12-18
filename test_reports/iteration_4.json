@@ -1,0 +1,31 @@
+{
+  "summary": "Tested backend and frontend for the latest webinar changes; every requested check passes. BACKEND: 29/29 pytest tests pass. POST /api/webinar-registrations returns 422 when experience is missing, '<1 year', '1–2 years' or an invalid value, and 201 for '2–5 years' and '5+ years'. Accepted registrations are saved with their experience, and rejected ones are not saved. The admin list and CSV export include experience. FRONTEND: H1 reads 'MIND OVER MARKET MASTERCLASS'. It is centred at 360/390/768 and left-aligned at 1024/1440. The date badge (2 instances, hero and closing band) shows '26 December 2026' at 30px with '8 DAYS TO GO'. The subheading text is exact in both places. No Privacy or Terms text or links appear anywhere, and footer-disclaimer is visible. No horizontal scroll at 360/390/768/1024/1440. The page title is correct and there were no console errors. Animations ran in screenshots (marquee, tracer, progress bar). The modal opens from the hero, nav, final and mobile-bar buttons. The experience select has 4 options. An empty submit shows 'Please select your trading experience.' '<1 year' and '1–2 years' show webinar-not-eligible and disable submit, with no network request. '2–5 years' (desktop) and '5+ years' (mobile bar, 390px) registered with the exact success text, and both rows appeared in /admin with the Experience column.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "WebinarModal", "issue": "Field errors only clear on the next submit. Example: after an empty submit, picking '1–2 years' still shows 'Please select your trading experience.' right above the not-eligible alert, which is confusing. The name, email and phone errors also stay on screen after the user corrects those fields. This was already reported in iteration 3.", "selector": "[data-testid=webinar-modal]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Registration source tracking", "issue": "cta_source is always 'webinar', whichever button opened the modal (carried over from iteration 3).", "affected_selectors": ["nav-register-btn", "final-register-btn", "mobile-bar-book-call-btn"]}
+    ],
+    "design_issues": [
+      {"screen": "Hero on mobile (<1024px)", "issues": ["The H1 and date badge are centred, but the subheading, supporting copy and CTA are still left-aligned, so the layout looks mixed. Consider using text-center/mx-auto below lg for the sub, copy and CTA wrapper."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_webinar_eligibility.py", "/app/backend/tests/test_ztc_api.py", "/app/test_reports/pytest/pytest_results_iter4.xml"],
+  "action_items": [
+    "Clear a field's error in WebinarModal when that field changes, or at least clear errors.experience when an option is chosen.",
+    "Optional: centre the hero subheading, copy and CTA below lg so they match the centred H1.",
+    "Optional: pass the opening CTA name through as cta_source."
+  ],
+  "critical_code_review_comments": [
+    "The ineligible list in WebinarModal.jsx (INELIGIBLE) and the server-side allow-list in WebinarIn.eligible are written twice. If they drift apart, the frontend and backend rules will no longer match, so consider sharing one constant or documenting it. They match today.",
+    "The footer tagline still says 'Trading Psychology Coaching'. This is a leftover."
+  ],
+  "updated_files": ["/app/backend/tests/test_webinar_eligibility.py (new)", "/app/backend/tests/test_ztc_api.py (added experience '5+ years' to the webinar payload, since experience is now required)"],
+  "success_rate": {"backend": "100%", "frontend": "100% of requested checks"},
+  "seed_data_creation": "Created webinar registrations t4_25@test.example and t4_5p@test.example (deleted by id in the pytest teardown), and t4_ui_ok@test.example and t4_ui_5p@test.example (deleted by email through mongosh). The webinar_registrations collection is back to 0 rows.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Webinar experience eligibility: '2–5 years' and '5+ years' are allowed; '<1 year' and '1–2 years' are blocked both client-side (submit disabled, webinar-not-eligible) and server-side (422). The values use an en dash (–). There is no delete API, so clean up through mongosh."
+}

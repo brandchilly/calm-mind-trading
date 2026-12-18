@@ -96,7 +96,7 @@ def test_lead_phone_with_91_prefix():
 # Webinar
 def test_create_webinar_and_verify(token):
     r = requests.post(f"{API}/webinar-registrations", json={
-        "full_name": "TEST_Web User", "email": "web@test.example", "phone": "8123456789", "cta_source": "webinar"})
+        "full_name": "TEST_Web User", "email": "web@test.example", "phone": "8123456789", "experience": "5+ years", "cta_source": "webinar"})
     assert r.status_code == 201
     wid = r.json()["id"]
     CREATED["webinar_registrations"].append(wid)

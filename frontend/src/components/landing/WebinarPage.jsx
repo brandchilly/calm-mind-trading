@@ -46,7 +46,7 @@ export const WebinarHero = ({ onRegister }) => {
       <div className="container-x relative grid items-center gap-14 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <motion.div {...fade(0)}><DateBadge /></motion.div>
-          <h1 data-testid="hero-heading" className="mt-8 text-center font-poster text-5xl uppercase leading-[0.95] tracking-wide text-white sm:text-6xl lg:text-left lg:text-7xl xl:text-8xl">
+          <h1 data-testid="hero-heading" className="mt-8 text-center font-poster text-5xl uppercase leading-[0.95] tracking-wide text-white sm:text-6xl lg:text-left lg:text-7xl">
             <WordReveal text={WEBINAR.h1} delay={0.15} step={0.12} />
           </h1>
           <motion.p {...fade(0.6)} className="mt-6 max-w-xl font-display text-xl font-semibold text-[#FCD800] sm:text-2xl">{WEBINAR.sub}</motion.p>
