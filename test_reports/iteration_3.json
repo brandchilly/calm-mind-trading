@@ -1,0 +1,31 @@
+{
+  "summary": "Frontend-only test of the webinar-only home page. Passed: the page has exactly 3 sections (hero-section, discover-section, final-cta-section) plus the sticky navbar, marquee-band and footer-disclaimer. No old sections (Diagnostic, FAQ, pricing, Who For, Not For, Root Cause, Book a call) appear. Hero text is correct: WEBINAR eyebrow, '26 December 2026 · 8 days to go', a single H1 'MIND OVER MARKET', the subheading and the supporting copy. webinar-point-0..4 have the exact required text. data-cta values: nav, webinar, final, mobile-bar. nav, hero and final buttons all open webinar-modal. Empty fields and an invalid email/phone show the right validation messages. A valid submit showed the exact success text, and the record appeared in the /admin Webinar Registrations tab. The mobile bar ('REGISTER FOR THE WEBINAR') appears at 360/390 after scrolling and opens the modal. It is hidden at 768 and up. No horizontal scroll at 360/390/768/1024/1440. Scroll progress bar, marquee, hero line, closing line and tracer were seen in screenshots. No console errors. Page title: the dev server was serving an old index.html ('Trading Psychology Coaching | Zero to Consistency') because CRA does not reload public/index.html. After 'supervisorctl restart frontend' it serves 'Mind Over Market Webinar | Zero to Consistency'. The source file was already correct.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "WebinarModal", "issue": "Field validation errors stay on screen after the user fixes the input. They only clear on the next submit. Cosmetic.", "selector": "[data-testid=webinar-modal]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Registration source tracking", "issue": "WebinarModal always posts cta_source:'webinar', whichever CTA opened it (nav/final/mobile-bar). The admin cannot tell which CTA led to the signup.", "affected_selectors": ["nav-register-btn", "final-register-btn", "mobile-bar-book-call-btn"]}
+    ],
+    "design_issues": [
+      {"screen": "Mobile <640px navbar", "issues": ["The nav register button is hidden below 640px. This is acceptable because the hero CTA and the sticky mobile bar cover it. Note that between 640 and 767px both the nav button and (after scrolling) the mobile bar show."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: pass the opening CTA name into WebinarModal and send it as cta_source",
+    "Optional: clear a field's error when that field changes in WebinarModal",
+    "Unused leftovers: the footer tagline 'Trading Psychology Coaching' and the WhatsApp prefill message still mention the coaching program. Consider changing them to webinar wording."
+  ],
+  "critical_code_review_comments": [
+    "public/index.html changes need a frontend restart in dev to be served. This is now done.",
+    "Old content.js exports and components (Outcomes, FAQ, etc.) are still in the bundle but not rendered. Remove them if they won't be used."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100% of requested checks (title fixed via restart)"},
+  "seed_data_creation": "Created 1 webinar registration (t1_webinar@test.example) and deleted it by email afterwards.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Home page is webinar-only (WebinarPage.jsx). Admin login uses testids admin-login-username/password/submit. There is no API endpoint to delete registrations, so clean up through mongosh using a filter on the test email."
+}

@@ -26,3 +26,15 @@ Single-page high-converting landing page for "Zero to Consistency" (1-on-1 Tradi
 - P1: Set WHATSAPP_NUMBER, CALENDLY_URL, GA4/Meta IDs
 - P2: Rate limiting on public forms & admin login; CSV formula-injection escaping; admin pagination
 - P2: Live-clear field errors as user types
+
+## Update (2026-12-18, iteration 2–3)
+- Added motion: scroll progress bar, word reveals, marquee band, floating dots, hero line tracer, rotating arcs, card spotlight, spring icons
+- Logo switched to Outfit bold ("Consistency" in yellow)
+- Built 6-step Diagnostic funnel (date/time slot → experience → capital → style → challenge → contact) with /api/booking-slots, unique slot index (no double booking) — currently NOT shown on home page
+- Per user: home page is now WEBINAR-ONLY (26 Dec 2026): hero, marquee, "What Will You Discover?", closing register band, footer disclaimer. Other sections removed from Landing (component files kept).
+- Title/meta updated to webinar; FAQ JSON-LD removed
+
+## Backlog
+- Webinar time, price & joining link details
+- Track which CTA led to each webinar signup (currently all 'webinar')
+- Real Privacy/Terms pages; WhatsApp number
