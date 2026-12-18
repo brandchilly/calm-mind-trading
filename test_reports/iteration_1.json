@@ -1,0 +1,44 @@
+{
+  "summary": "First full test run of the Zero to Consistency landing page and admin. Backend: 20 of 20 pytest tests pass (lead/webinar create + persistence, validation 422s, +91 normalisation, admin login 401, token required, unknown collection 422, CSV export headers/BOM, logout invalidates token). Frontend: every requested flow works. All 4 diagnostic CTAs and the mobile sticky bar open the modal, with correct data-cta. Full client-side validation runs (8 errors on an empty submit, phone must start 6-9, consent required). The success text is exact and the form resets on reopen. The webinar modal (desktop + mobile) shows the exact success text. Problem cards toggle aria-pressed. FAQ is single-open with 7 items. Navbar and mobile-menu anchors scroll, and the menu closes after a click. Footer disclaimer is 16px; outcomes disclaimer (15px) sits 32px below the outcome cards. Admin login error, dashboard tabs/counts, CSV downloads for both tabs and logout all work. No horizontal overflow at 360/768/1024/1440. Calendly and WhatsApp are hidden as expected. No fake testimonials or stats found. No console errors.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/admin/login", "issue": "No rate limiting or lockout, so brute force is possible (single shared admin password)."},
+      {"endpoint": "POST /api/diagnostic-leads, /api/webinar-registrations", "issue": "No rate limiting or duplicate protection. Public endpoints can be spammed."},
+      {"endpoint": "GET /api/admin/{name}/export", "issue": "CSV/formula injection: cells starting with = + - @ are not escaped (lead name/message is user-controlled)."},
+      {"endpoint": "GET /api/admin/{name}", "issue": "fetch_all caps at 5000 rows silently and has no pagination."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "PhoneInput (fields.jsx)", "issue": "maxLength=10 is applied to the raw input before stripping non-digits. Pasting '+91 9876543210' becomes '91987654' (invalid), even though the backend accepts the +91 format. Fix: drop maxLength (the onChange slice already limits to 10) and strip a leading 91/0 when there are more than 10 digits.", "selector": "[data-testid=diagnostic-input-phone], [data-testid=webinar-input-phone]", "priority": "MEDIUM"},
+      {"component": "Footer", "issue": "Privacy Policy (#privacy) and Terms & Conditions (#terms) links point to anchors that do not exist, so they are dead links.", "selector": "[data-testid=footer-privacy-link], [data-testid=footer-terms-link]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Admin Export CSV", "issue": "exportCsv has no try/catch or loading state. An expired token or network error fails silently (unhandled promise) and does not redirect to login.", "affected_selectors": ["[data-testid=admin-export-csv-btn]"]}
+    ],
+    "design_issues": [
+      {"screen": "Diagnostic/Webinar forms", "issues": ["Field error messages only refresh on submit. Stale errors stay visible while the user corrects a field (minor UX)."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_ztc_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Fix PhoneInput so pasted +91/spaced numbers work (remove maxLength on the raw input and normalise the 91 prefix client-side)",
+    "Add real Privacy Policy / Terms pages or sections, or remove the dead #privacy/#terms links",
+    "Add try/catch + 401 handling to Admin exportCsv",
+    "Optional hardening: rate-limit /api/admin/login and the public lead endpoints; escape CSV formula-leading characters"
+  ],
+  "critical_code_review_comments": [
+    "server.py: admin login has no throttling; consider slowapi or a simple attempt counter in Mongo",
+    "server.py export: prefix cells beginning with =,+,-,@ with a single quote to prevent CSV injection when opened in Excel",
+    "Admin.jsx exportCsv: unhandled rejection; mirror the 401 handling in the data-load useEffect",
+    "Code otherwise clean: _id handled via alias/BaseDocument, env vars used correctly, Pydantic validation thorough, data-testids present on all interactive elements"
+  ],
+  "updated_files": ["/app/backend/tests/test_ztc_api.py"],
+  "success_rate": {"backend": "100%", "frontend": "95%"},
+  "test_credentials": "admin / ZtC-Calm-Trader-2026 from /app/memory/test_credentials.md (works)",
+  "seed_data_creation": "None. Test leads/registrations (TEST_ names, @test.example emails) were deleted by id afterwards; both collections are back to 0 docs.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "There is no delete API, so test_ztc_api.py cleans up its own created ids directly via pymongo (MONGO_URL/DB_NAME). Calendly/WhatsApp env vars are empty, so diagnostic-calendly-btn and whatsapp-float-btn are absent by design. The mobile sticky bar is hidden with translateY(77px) until scrollY > 0.85*innerHeight."
+}

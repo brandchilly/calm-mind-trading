@@ -19,10 +19,14 @@ export const PhoneInput = ({ id, value, onChange, testId }) => (
       type="tel"
       inputMode="numeric"
       autoComplete="tel-national"
-      maxLength={10}
       placeholder="10-digit mobile number"
       value={value}
-      onChange={(e) => onChange(e.target.value.replace(/\D/g, "").slice(0, 10))}
+      onChange={(e) => {
+        let d = e.target.value.replace(/\D/g, "");
+        if (d.length > 10 && d.startsWith("91")) d = d.slice(2);
+        else if (d.length > 10 && d.startsWith("0")) d = d.slice(1);
+        onChange(d.slice(0, 10));
+      }}
       data-testid={testId}
       className={`${inputCls} rounded-l-none`}
     />

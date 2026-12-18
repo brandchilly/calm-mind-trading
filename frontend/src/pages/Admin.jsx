@@ -107,7 +107,13 @@ export default function Admin() {
   }, [token, auth]);
 
   const exportCsv = async () => {
-    const res = await api.get(`/admin/${tab}/export`, { ...auth(), responseType: "blob" });
+    let res;
+    try {
+      res = await api.get(`/admin/${tab}/export`, { ...auth(), responseType: "blob" });
+    } catch (e) {
+      if (e?.response?.status === 401) { sessionStorage.removeItem(TOKEN_KEY); setToken(null); }
+      return;
+    }
     const url = URL.createObjectURL(res.data);
     const a = document.createElement("a");
     a.href = url;

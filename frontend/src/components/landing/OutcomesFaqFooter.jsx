@@ -62,7 +62,7 @@ export const Faq = () => (
 
 export const FinalCta = ({ onBook }) => (
   <section id="final-cta" data-testid="final-cta-section" className="final-band relative overflow-hidden">
-    <svg className="pointer-events-none absolute inset-x-0 top-1/2 h-40 w-full -translate-y-1/2" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+    <svg className="pointer-events-none absolute inset-x-0 bottom-0 h-32 w-full" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 80 C 200 78, 400 82, 600 80 S 1000 79, 1200 80" stroke="#FCD800" strokeOpacity="0.35" strokeWidth="2" fill="none" />
       <path d="M0 110 C 300 108, 900 112, 1200 110" stroke="#FCD800" strokeOpacity="0.12" strokeWidth="1" fill="none" />
     </svg>
