@@ -79,7 +79,7 @@ export const WebinarModal = ({ open, onOpenChange }) => {
             <button type="submit" disabled={status === "loading" || isIneligible(f.experience)} data-testid="webinar-submit-btn"
               className="btn-shine relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-[#FCD800] px-7 py-4 font-body text-sm font-extrabold uppercase tracking-[0.08em] text-[#0A0A0A] transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-[#FFE433] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0">
               {status === "loading" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-              Register for the Webinar
+              Register for Free
             </button>
           </form>
         )}

@@ -3,6 +3,7 @@ import { CalendarDays, Check, Flame, HeartPulse, Repeat, Brain, ShieldCheck } fr
 import { WEBINAR } from "@/data/content";
 import { CtaButton, Arc, Reveal, Eyebrow } from "./shared";
 import { HeroVisual } from "./HeroVisual";
+import { Ticket } from "./Ticket";
 import { WordReveal, FloatingDots } from "./motion";
 
 const daysToGo = () => {
@@ -49,13 +50,19 @@ export const WebinarHero = ({ onRegister }) => {
           <h1 data-testid="hero-heading" className="mt-7 font-poster text-[2.75rem] uppercase leading-[0.95] tracking-wide text-white min-[400px]:text-5xl sm:mt-8 sm:text-6xl lg:text-7xl">
             <WordReveal text={WEBINAR.h1} delay={0.15} step={0.12} />
           </h1>
-          <motion.p {...fade(0.6)} className="mt-5 max-w-xl font-display text-lg font-semibold leading-snug text-[#FCD800] sm:mt-6 sm:text-2xl">{WEBINAR.sub}</motion.p>
+          <motion.p {...fade(0.5)} data-testid="hero-tagline" className="mt-5 max-w-xl font-body text-sm font-extrabold uppercase tracking-[0.14em] text-white sm:text-base">
+            <span className="text-[#FCD800]">India's Biggest</span> Masterclass on Stock Market Psychology
+          </motion.p>
+          <motion.p {...fade(0.6)} className="mt-4 max-w-xl font-display text-lg font-semibold leading-snug text-[#FCD800] sm:mt-6 sm:text-2xl">{WEBINAR.sub}</motion.p>
           <motion.p {...fade(0.75)} className="mt-4 max-w-xl font-body text-base leading-[1.7] text-[#d4d4d4] sm:mt-5 sm:text-lg">{WEBINAR.copy}</motion.p>
           <motion.div {...fade(1)} className="mt-8 w-full sm:mt-10 sm:w-auto">
             <CtaButton cta="webinar" size="lg" className="cta-pulse w-full sm:w-auto" onClick={onRegister} testId="hero-register-btn">{WEBINAR.cta}</CtaButton>
           </motion.div>
         </div>
-        <motion.div {...fade(0.3)} className="mx-auto w-full max-w-xl lg:max-w-none"><HeroVisual /></motion.div>
+        <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+          <motion.div {...fade(0.3)} className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 opacity-50"><HeroVisual /></motion.div>
+          <div className="relative py-10 sm:py-16"><Ticket /></div>
+        </div>
       </div>
     </section>
   );
@@ -136,7 +143,7 @@ export const WebinarClosing = ({ onRegister }) => {
 export const WebinarNav = ({ onRegister }) => (
   <header data-testid="site-navbar" className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#0A0A0A]/80 backdrop-blur-xl">
     <nav className="container-x flex h-[72px] items-center justify-between gap-4" aria-label="Primary">
-      <a href="#top" data-testid="nav-logo" className="group flex items-center gap-2 font-display text-base font-bold tracking-tight text-white min-[400px]:text-lg sm:gap-2.5 sm:text-xl">
+      <a href="#top" data-testid="nav-logo" className="group flex items-center gap-2 whitespace-nowrap font-display text-[15px] font-bold tracking-tight text-white min-[400px]:text-lg sm:gap-2.5 sm:text-xl">
         <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#FCD800] font-display text-base sm:h-9 sm:w-9 font-extrabold text-[#0A0A0A] transition-transform duration-500 group-hover:rotate-[360deg]" aria-hidden="true">0</span>
         <span>Zero to <span className="text-[#FCD800]">Consistency</span></span>
       </a>
@@ -145,7 +152,7 @@ export const WebinarNav = ({ onRegister }) => (
       </div>
       <button type="button" data-cta="nav-mobile" onClick={onRegister} data-testid="nav-register-btn-mobile"
         className="shrink-0 rounded-full bg-[#FCD800] px-4 py-2 font-body text-xs font-extrabold uppercase tracking-[0.06em] text-[#0A0A0A] transition-transform active:scale-95 sm:hidden">
-        Register
+        Register Free
       </button>
     </nav>
   </header>

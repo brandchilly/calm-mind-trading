@@ -30,8 +30,10 @@ export const NOT_FOR = {
 };
 
 export const WEBINAR = {
-  eyebrow: "WEBINAR",
+  eyebrow: "FREE MASTERCLASS",
+  tagline: "India's Biggest Masterclass on Stock Market Psychology",
   date: "26 December 2026",
+  dateShort: "26 Dec 2026",
   dateISO: "2026-12-26",
   h1: "MIND OVER MARKET MASTERCLASS",
   h2: "MIND OVER MARKET",
@@ -46,7 +48,7 @@ export const WEBINAR = {
     "How limiting beliefs affect your mindset.",
     "Why trading discipline matters.",
   ],
-  cta: "REGISTER FOR THE WEBINAR",
+  cta: "REGISTER FOR FREE",
 };
 
 export const PROBLEM = {

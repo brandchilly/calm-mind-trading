@@ -137,3 +137,13 @@ body { background: #0A0A0A; }
 
 .date-glow { animation: dateGlow 3s ease-in-out infinite; }
 @keyframes dateGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(252,216,0,0.35); } 50% { box-shadow: 0 0 36px -4px rgba(252,216,0,0.45); } }
+
+.ticket-float { animation: ticketFloat 6s ease-in-out infinite; }
+@keyframes ticketFloat { 0%,100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+.ticket-shine::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.55) 50%, transparent 65%);
+  transform: translateX(-120%); animation: ticketShine 5s ease-in-out infinite 2s;
+}
+@keyframes ticketShine { 0% { transform: translateX(-120%); } 30%,100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .ticket-float, .ticket-shine::after { animation: none; } }
