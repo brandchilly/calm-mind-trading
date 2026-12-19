@@ -52,7 +52,7 @@ export const WebinarModal = ({ open, onOpenChange }) => {
         ) : (
           <form onSubmit={submit} noValidate className="space-y-5">
             <div>
-              <p className="font-body text-xs font-extrabold tracking-[0.2em] text-[#FCD800]">WEBINAR</p>
+              <p className="font-body text-xs font-extrabold tracking-[0.2em] text-[#FCD800]">FREE MASTERCLASS</p>
               <DialogTitle className="mt-2 pr-8 font-poster text-4xl uppercase tracking-wide">Mind Over Market Masterclass</DialogTitle>
               <DialogDescription className="mt-2 font-body text-sm text-[#b5b5b5]">Fields marked * are required.</DialogDescription>
             </div>

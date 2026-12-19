@@ -1,0 +1,32 @@
+{
+  "summary": "Frontend-only test of the 'Register for Free', tagline and event-ticket changes at 1440, 1024, 768, 390 and 360 widths. Passing: the page title is 'Free Mind Over Market Masterclass | Zero to Consistency'. nav-register-btn, hero-register-btn, final-register-btn and mobile-bar-book-call-btn read 'REGISTER FOR FREE'. nav-register-btn-mobile reads 'REGISTER FREE' below 640px. Every CTA opens the webinar modal, and the submit button reads 'Register for Free' (shown in uppercase). Both webinar-eyebrow instances (hero and closing band) read 'FREE MASTERCLASS'. hero-tagline sits below the H1. event-ticket shows ADMIT ONE, MIND OVER MARKET / MASTERCLASS, the tagline, Date 26 Dec 2026, Duration 2 Hours, Entry Free, and a black stub with FREE + ADMIT ONE + barcode. The ticketFloat and ticketShine animations are running. The ticket is in the right column at 1024 and 1440 and below the CTA at 768 and narrower. No horizontal scroll at any width. The logo stays on one line at 360px (36px tall at 1440, 32px tall at 360). Registration works: experience 1 shows webinar-not-eligible and disables submit; 4 at 1440 and 2 at 390 (through the mobile sticky bar) show the success message. Failing: the modal header eyebrow still reads 'WEBINAR', not 'FREE MASTERCLASS'. Minor: at 360px the ticket's date value is slightly clipped.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "WebinarModal header", "issue": "The eyebrow is hardcoded as 'WEBINAR' (WebinarModal.jsx line 55). The request says it should be 'FREE MASTERCLASS'. Use {WEBINAR.eyebrow} from content.js.", "selector": "[data-testid=webinar-modal] form > div > p", "priority": "MEDIUM"},
+      {"component": "Ticket meta row at 360px", "issue": "The '26 Dec 2026' value is 71px wide in a 68px cell, so it overflows by about 3px. Visually it nearly touches '2 Hours' (it reads like '26Dec2026 2Hours'). It is fine at 390px and wider. Fix: reduce the value font size below 380px, or change the grid to [1.35fr_1fr_0.7fr].", "selector": "[data-testid=event-ticket] .grid", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Registration source tracking", "issue": "cta_source is always 'webinar' for every CTA (carried over from earlier iterations).", "affected_selectors": ["nav-register-btn", "final-register-btn", "mobile-bar-book-call-btn"]}
+    ],
+    "design_issues": [
+      {"screen": "Hero 360-390", "issues": ["The ticket's top-right 'FREE MASTERCLASS' label is hidden below 420px, which is intended. This is fine, but the eyebrow is then not shown on the mobile ticket."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "WebinarModal.jsx line 55: replace the hardcoded 'WEBINAR' with {WEBINAR.eyebrow} ('FREE MASTERCLASS').",
+    "Ticket.jsx: give the Date cell more room, or use a smaller value font below 380px, so '26 Dec 2026' does not overflow at 360px.",
+    "Carried over: clear stale errors.experience when the field changes; optionally pass the real cta_source per button."
+  ],
+  "critical_code_review_comments": [
+    "WebinarPage hero-tagline hardcodes the tagline text, split into spans, instead of using WEBINAR.tagline. If the content changes, it can drift from the ticket.",
+    "MobileBar's default label is still 'Book Diagnostic Call' and its testid is still mobile-bar-book-call-btn. It works because WebinarPage passes a label, but the naming is misleading."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend only)", "frontend": "~92% (1 requested item failed: modal eyebrow; 1 minor visual)"},
+  "seed_data_creation": "Created 2 UI registrations, t6_ui_desk@test.example and t6_ui_mob@test.example. Both were deleted by exact email through mongosh. webinar_registrations count is 0.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use press_sequentially for the type=number experience input. There is no delete API; clean up through mongosh by exact email. The modal eyebrow selector is '[data-testid=webinar-modal] form > div > p' (no testid; consider adding webinar-modal-eyebrow)."
+}
