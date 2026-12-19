@@ -61,7 +61,7 @@ export const WebinarHero = ({ onRegister }) => {
         </div>
         <div className="relative mx-auto flex w-full max-w-xl flex-col items-center lg:max-w-none">
           <Ticket />
-          <motion.div {...fade(0.3)} className="w-full max-w-[520px] lg:max-w-none"><HeroVisual /></motion.div>
+          <motion.div {...fade(0.3)} className="hidden w-full max-w-[520px] md:block lg:max-w-none"><HeroVisual /></motion.div>
         </div>
       </div>
     </section>

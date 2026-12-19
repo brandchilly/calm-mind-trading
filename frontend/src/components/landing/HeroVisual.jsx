@@ -40,7 +40,7 @@ const Candles = () => (
 export const HeroVisual = () => {
   const reduce = useReducedMotion();
   return (
-    <div className="relative" data-testid="hero-visual">
+    <div className="relative lg:scale-110 xl:scale-125" data-testid="hero-visual">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label="A chaotic, jagged price line that gradually smooths into a calm, steady line">
         <defs>
           <linearGradient id="lineGrad" x1="0" x2="1" y1="0" y2="0">
