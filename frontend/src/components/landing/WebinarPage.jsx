@@ -59,9 +59,9 @@ export const WebinarHero = ({ onRegister }) => {
             <CtaButton cta="webinar" size="lg" className="cta-pulse w-full sm:w-auto" onClick={onRegister} testId="hero-register-btn">{WEBINAR.cta}</CtaButton>
           </motion.div>
         </div>
-        <div className="relative mx-auto flex w-full max-w-xl flex-col items-center gap-2 lg:max-w-none">
-          <div className="relative z-10 w-full max-w-[460px] pt-2"><Ticket /></div>
-          <motion.div {...fade(0.3)} className="w-full max-w-[520px]"><HeroVisual /></motion.div>
+        <div className="relative mx-auto flex w-full max-w-xl flex-col items-center lg:max-w-none">
+          <Ticket />
+          <motion.div {...fade(0.3)} className="w-full max-w-[520px] lg:max-w-none"><HeroVisual /></motion.div>
         </div>
       </div>
     </section>

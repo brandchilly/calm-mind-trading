@@ -1,54 +1,73 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { WEBINAR } from "@/data/content";
 
-const BARS = [3, 1, 2, 1, 3, 2, 1, 1, 3, 1, 2, 3, 1, 2, 1, 3, 1, 2, 2, 1, 3, 1];
+const N = 9;
+const finder = (r, c) => {
+  const inBox = (r0, c0) => r >= r0 && r < r0 + 3 && c >= c0 && c < c0 + 3;
+  return inBox(0, 0) || inBox(0, N - 3) || inBox(N - 3, 0);
+};
+const CELLS = Array.from({ length: N * N }, (_, i) => {
+  const r = Math.floor(i / N);
+  const c = i % N;
+  if (finder(r, c)) return !(r % (N - 3) === 1 && c % (N - 3) === 1) || true;
+  return ((r * 7 + c * 13 + r * c) % 5) < 2;
+});
 
-const Meta = ({ label, value }) => (
-  <div className="min-w-0">
-    <p className="font-body text-[9px] font-bold uppercase tracking-[0.08em] text-[#0A0A0A]/60 sm:text-[11px] sm:tracking-[0.18em]">{label}</p>
-    <p className="mt-1 whitespace-nowrap font-display text-[13px] font-extrabold leading-tight text-[#0A0A0A] sm:text-base">{value}</p>
+const QR = ({ className = "" }) => (
+  <div className={`grid grid-cols-9 gap-[1px] ${className}`} aria-hidden="true">
+    {CELLS.map((on, i) => (
+      <span key={i} className={`aspect-square ${on ? "bg-[#0A0A0A]" : "bg-transparent"}`} />
+    ))}
+  </div>
+);
+
+const Box = ({ label, value }) => (
+  <div className="rounded-[4px] border-[1.5px] border-[#0A0A0A] px-1.5 py-0.5 text-center">
+    <p className="font-body text-[7px] font-extrabold uppercase tracking-[0.12em] text-[#0A0A0A]/70">{label}</p>
+    <p className="font-poster text-[13px] leading-none text-[#0A0A0A]">{value}</p>
+  </div>
+);
+
+const TicketFace = () => (
+  <div className="flex overflow-hidden rounded-xl shadow-[0_24px_40px_-18px_rgba(0,0,0,0.9)]">
+    <div className="relative min-w-0 flex-1 bg-[#FCD800] p-2">
+      <div className="h-full rounded-lg border-2 border-[#0A0A0A] p-2">
+        <div className="rounded-[5px] bg-[#0A0A0A] px-2.5 py-1.5">
+          <p className="font-poster text-[22px] uppercase leading-none tracking-wide text-[#FCD800]">Mind Over Market</p>
+          <p className="mt-0.5 font-body text-[8px] font-extrabold uppercase tracking-[0.3em] text-white">Free Masterclass</p>
+        </div>
+        <div className="mt-2 flex items-end justify-between gap-2">
+          <div className="flex gap-1.5">
+            <Box label="Date" value="26 Dec" />
+            <Box label="Time" value="2 Hrs" />
+            <Box label="Entry" value="Free" />
+          </div>
+          <QR className="w-9 shrink-0" />
+        </div>
+      </div>
+    </div>
+    <div className="relative flex w-[62px] shrink-0 items-center justify-center gap-1.5 border-l-2 border-dashed border-[#0A0A0A]/30 bg-white px-1.5">
+      <span className="font-poster text-[11px] uppercase leading-none tracking-wider text-[#0A0A0A] [writing-mode:vertical-rl] rotate-180">Admit One</span>
+      <QR className="w-7" />
+    </div>
   </div>
 );
 
 export const Ticket = () => {
   const reduce = useReducedMotion();
   return (
-    <div className="relative mx-auto w-[94%] max-w-[560px] [perspective:1200px] sm:w-full" data-testid="event-ticket">
+    <div className="relative mx-auto w-full max-w-[300px] py-6 lg:hidden" data-testid="event-ticket">
+      <div className="absolute inset-x-0 top-6 translate-x-5 translate-y-7 rotate-[-4deg] opacity-40" aria-hidden="true">
+        <TicketFace />
+      </div>
       <motion.div
-        initial={reduce ? false : { opacity: 0, rotateX: 25, rotate: -10, y: 60 }}
-        animate={{ opacity: 1, rotateX: 0, rotate: -4, y: 0 }}
-        whileHover={reduce ? undefined : { rotate: 0, scale: 1.03 }}
-        transition={{ type: "spring", stiffness: 120, damping: 16, delay: 0.5 }}
+        initial={reduce ? false : { opacity: 0, y: 40, rotate: -18 }}
+        whileInView={{ opacity: 1, y: 0, rotate: -9 }}
+        viewport={{ once: true }}
+        transition={{ type: "spring", stiffness: 110, damping: 15 }}
         className="ticket-float relative"
       >
-        <div className="ticket-shine relative flex overflow-hidden rounded-[22px] bg-[#FCD800] shadow-[0_40px_80px_-30px_rgba(252,216,0,0.55)]">
-          <div className="relative min-w-0 flex-1 p-5 sm:p-7">
-            <div className="flex items-center justify-between gap-3">
-              <span className="whitespace-nowrap rounded-full bg-[#0A0A0A] px-3 py-1 font-body text-[10px] font-extrabold tracking-[0.2em] text-[#FCD800] sm:text-[11px]">ADMIT ONE</span>
-              <span className="hidden whitespace-nowrap font-body text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#0A0A0A]/70 min-[420px]:inline">{WEBINAR.eyebrow}</span>
-            </div>
-            <p className="mt-4 font-poster text-[2.1rem] uppercase leading-[0.9] tracking-wide text-[#0A0A0A] sm:mt-5 sm:text-5xl">
-              Mind Over<br />Market
-            </p>
-            <p className="mt-1 font-poster text-lg uppercase tracking-[0.12em] text-[#0A0A0A]/80 sm:text-2xl">Masterclass</p>
-            <p className="mt-3 font-body text-xs font-bold leading-snug text-[#0A0A0A]/80 sm:text-sm">{WEBINAR.tagline}</p>
-            <div className="mt-4 grid grid-cols-[1.2fr_1fr_0.8fr] gap-2 sm:gap-3 border-t-2 border-dashed border-[#0A0A0A]/25 pt-4 sm:mt-5">
-              <Meta label="Date" value={WEBINAR.dateShort} />
-              <Meta label="Duration" value="2 Hours" />
-              <Meta label="Entry" value="Free" />
-            </div>
-          </div>
-          <div className="relative flex w-[78px] shrink-0 flex-col items-center justify-between border-l-2 border-dashed border-[#0A0A0A]/40 bg-[#0A0A0A] py-5 sm:w-[110px] sm:py-7">
-            <span className="absolute -left-[13px] -top-3 h-6 w-6 rounded-full bg-[#0A0A0A]" aria-hidden="true" />
-            <span className="absolute -bottom-3 -left-[13px] h-6 w-6 rounded-full bg-[#0A0A0A]" aria-hidden="true" />
-            <span className="font-poster text-2xl leading-none text-[#FCD800] sm:text-3xl">FREE</span>
-            <span className="font-body text-[10px] font-extrabold tracking-[0.3em] text-[#FCD800]/80 [writing-mode:vertical-rl] sm:text-xs">ADMIT ONE</span>
-            <div className="flex h-10 items-end gap-[2px] sm:h-12" aria-hidden="true">
-              {BARS.slice(0, 12).map((w, i) => (
-                <span key={i} className="h-full bg-[#FCD800]" style={{ width: w }} />
-              ))}
-            </div>
-          </div>
+        <div className="ticket-shine relative overflow-hidden rounded-xl">
+          <TicketFace />
         </div>
       </motion.div>
     </div>
