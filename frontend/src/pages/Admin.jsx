@@ -5,13 +5,6 @@ import { api, errorMessage } from "@/lib/api";
 const TOKEN_KEY = "ztc_admin_token";
 
 const TABLES = {
-  diagnostic_leads: {
-    label: "Diagnostic Leads",
-    cols: [
-      ["created_at", "Date"], ["preferred_date", "Call Date"], ["preferred_time", "Call Time (IST)"], ["full_name", "Name"], ["email", "Email"], ["phone", "Phone"], ["experience", "Experience"],
-      ["trading_style", "Style"], ["capital", "Capital"], ["challenge", "Challenge"], ["message", "Message"], ["cta_source", "Source"],
-    ],
-  },
   webinar_registrations: {
     label: "Webinar Registrations",
     cols: [["created_at", "Date"], ["full_name", "Name"], ["email", "Email"], ["phone", "Phone"], ["experience_years", "Experience (yrs)"], ["cta_source", "Source"]],
@@ -85,8 +78,8 @@ const DataTable = ({ name, rows }) => {
 
 export default function Admin() {
   const [token, setToken] = useState(() => sessionStorage.getItem(TOKEN_KEY));
-  const [tab, setTab] = useState("diagnostic_leads");
-  const [data, setData] = useState({ diagnostic_leads: [], webinar_registrations: [] });
+  const [tab, setTab] = useState("webinar_registrations");
+  const [data, setData] = useState({ webinar_registrations: [] });
   const [loading, setLoading] = useState(false);
 
   const auth = useCallback(() => ({ headers: { Authorization: `Bearer ${token}` } }), [token]);
@@ -101,7 +94,7 @@ export default function Admin() {
     if (!token) return;
     setLoading(true);
     Promise.all(Object.keys(TABLES).map((n) => api.get(`/admin/${n}`, auth())))
-      .then(([a, b]) => setData({ diagnostic_leads: a.data, webinar_registrations: b.data }))
+      .then(([w]) => setData({ webinar_registrations: w.data }))
       .catch((e) => { if (e?.response?.status === 401) { sessionStorage.removeItem(TOKEN_KEY); setToken(null); } })
       .finally(() => setLoading(false));
   }, [token, auth]);
