@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { api } from "@/lib/api";
 import { initAnalytics, track } from "@/lib/analytics";
 import { WEBINAR } from "@/data/content";
 import { WebinarNav, WebinarHero, Discover, WebinarClosing } from "@/components/landing/WebinarPage";
@@ -10,13 +9,11 @@ import { WebinarModal } from "@/components/modals/WebinarModal";
 
 export default function Landing() {
   const [webinarOpen, setWebinarOpen] = useState(false);
-  const [config, setConfig] = useState({ calendly_url: "", whatsapp_number: "" });
   const pastHero = useScrolledPastHero();
   useSpotlight();
 
   useEffect(() => {
     initAnalytics();
-    api.get("/config").then((r) => setConfig(r.data)).catch(() => {});
   }, []);
 
   const register = () => setWebinarOpen(true);
@@ -34,7 +31,7 @@ export default function Landing() {
       </main>
       <Footer links={[]} />
       <MobileBar visible={pastHero} label={WEBINAR.cta} onBook={() => { track("cta_click", { cta: "mobile-bar" }); register(); }} />
-      <WhatsAppButton number={config.whatsapp_number} raised={pastHero} />
+      <WhatsAppButton number={process.env.REACT_APP_WHATSAPP_NUMBER} raised={pastHero} />
       <WebinarModal open={webinarOpen} onOpenChange={setWebinarOpen} />
     </div>
   );

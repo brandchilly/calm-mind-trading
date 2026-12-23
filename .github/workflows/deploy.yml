@@ -29,10 +29,11 @@ jobs:
       - run: yarn build
         env:
           CI: false # CRA otherwise fails the build on lint warnings
-          REACT_APP_BACKEND_URL: ${{ vars.REACT_APP_BACKEND_URL || 'https://calm-mind-trading--3qrar23y.preview.emergentagent.com' }}
+          REACT_APP_SHEET_URL: ${{ vars.REACT_APP_SHEET_URL }}
+          REACT_APP_WHATSAPP_NUMBER: ${{ vars.REACT_APP_WHATSAPP_NUMBER }}
           REACT_APP_GA4_ID: ${{ vars.REACT_APP_GA4_ID }}
           REACT_APP_META_PIXEL_ID: ${{ vars.REACT_APP_META_PIXEL_ID }}
-      # Pages has no SPA rewrites; serve the app for unknown paths like /admin
+      # Pages has no SPA rewrites; serve the app for unknown paths
       - run: cp build/index.html build/404.html
       - uses: actions/upload-pages-artifact@v3
         with:

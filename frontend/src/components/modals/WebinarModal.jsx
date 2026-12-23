@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { CheckCircle2, Loader2, Ban } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { api, errorMessage } from "@/lib/api";
+import { errorMessage } from "@/lib/api";
 import { track } from "@/lib/analytics";
 import { Field, inputCls, PhoneInput, validateContact, modalCls } from "./fields";
+
+// Google Apps Script web app (google-sheets/Code.gs) that appends each registration to the Sheet.
+const SHEET_URL = process.env.REACT_APP_SHEET_URL;
 
 const isIneligible = (v) => v !== "" && Number(v) < 2;
 
@@ -31,7 +34,10 @@ export const WebinarModal = ({ open, onOpenChange }) => {
     setStatus("loading");
     setServerError("");
     try {
-      await api.post("/webinar-registrations", { full_name: f.full_name.trim(), email: f.email.trim(), phone: f.phone, experience_years: Number(f.experience), cta_source: "webinar" });
+      // Form-encoded body keeps this a "simple" request, so Apps Script needs no CORS preflight.
+      const res = await fetch(SHEET_URL, { method: "POST", body: new URLSearchParams({ full_name: f.full_name.trim(), email: f.email.trim(), phone: f.phone, experience_years: f.experience, cta_source: "webinar" }) });
+      const data = await res.json();
+      if (!data.ok) { setServerError(data.error || errorMessage()); setStatus("idle"); return; }
       track("webinar_registered", { cta: "webinar" });
       setStatus("done");
     } catch (err) {
