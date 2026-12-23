@@ -29,7 +29,7 @@ jobs:
       - run: yarn build
         env:
           CI: false # CRA otherwise fails the build on lint warnings
-          REACT_APP_SHEET_URL: ${{ vars.REACT_APP_SHEET_URL || 'https://script.google.com/macros/s/AKfycbxJCU4Srdyg0ey4AlL15eUkMKN_U3W5H3yyyJZZOh7BAWkO4hXh2RMHLaJYUswzcb0A/exec' }}
+          REACT_APP_SHEET_URL: ${{ vars.REACT_APP_SHEET_URL || 'https://script.google.com/macros/s/AKfycbwd6Egh8WKqhWQk7cEldnN_dybwiC8nSjnDWD71S4UgeQUjOvTqGG3UR3G1L8JHlrLm/exec' }}
           REACT_APP_WHATSAPP_NUMBER: ${{ vars.REACT_APP_WHATSAPP_NUMBER }}
           REACT_APP_GA4_ID: ${{ vars.REACT_APP_GA4_ID }}
           REACT_APP_META_PIXEL_ID: ${{ vars.REACT_APP_META_PIXEL_ID }}
