@@ -24,7 +24,7 @@ export const Navbar = ({ onBook }) => {
       <nav className="container-x flex h-[72px] items-center justify-between" aria-label="Primary">
         <a href="#top" data-testid="nav-logo" className="group flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-white sm:text-xl">
           <span className="grid h-9 w-9 place-items-center rounded-full bg-[#FCD800] font-display text-base font-extrabold text-[#0A0A0A] transition-transform duration-500 group-hover:rotate-[360deg]" aria-hidden="true">0</span>
-          <span>Zero to <span className="text-[#FCD800]">Consistency</span></span>
+          <span>Zero to <span className="text-[#FCD800]">Discipline</span></span>
         </a>
         <ul className="hidden items-center gap-9 md:flex">
           {NAV_LINKS.map((l) => (

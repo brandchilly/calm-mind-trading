@@ -39,7 +39,7 @@ export const WEBINAR = {
   h2: "MIND OVER MARKET",
   sub: "Master Your Mindset Before You Enter Your Next Trade in 2 hours",
   copy:
-    "Join the Mind Over Market Webinar by Zero to Consistency and discover how emotions, limiting beliefs and mental patterns influence your trading decisions.",
+    "Join the Mind Over Market Webinar by Zero to Discipline and discover how emotions, limiting beliefs and mental patterns influence your trading decisions.",
   discoverTitle: "What Will You Discover?",
   discover: [
     "Why FOMO and revenge trading happen.",
@@ -182,7 +182,7 @@ export const FINAL = {
 };
 
 export const FOOTER = {
-  copyright: "© 2026 Zero to Consistency. All rights reserved.",
+  copyright: "© 2026 Zero to Discipline. All rights reserved.",
   disclaimer:
     "We are not a SEBI-registered Investment Advisor or Research Analyst. This program provides educational coaching focused on trading psychology and self-development only. We do not provide investment advice, trading tips, recommendations or buy/sell calls. Trading in securities involves market risks. Past performance does not guarantee future results. No profits, returns or specific outcomes are guaranteed.",
 };

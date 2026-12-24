@@ -50,7 +50,7 @@ const Login = ({ onLogin }) => {
       <form onSubmit={submit} className="w-full max-w-sm rounded-3xl border border-white/10 bg-[#141414] p-8" data-testid="admin-login-form">
         <Lock className="h-8 w-8 text-[#FCD800]" strokeWidth={1.5} aria-hidden="true" />
         <h1 className="mt-5 font-display text-2xl font-semibold text-white">Admin Login</h1>
-        <p className="mt-1 font-body text-sm text-[#b5b5b5]">Zero to Consistency</p>
+        <p className="mt-1 font-body text-sm text-[#b5b5b5]">Zero to Discipline</p>
         <label htmlFor="a-user" className="mt-7 block font-body text-sm font-semibold text-[#e5e5e5]">Admin ID</label>
         <input id="a-user" autoComplete="username" className={`${cls} mt-2`} value={u} onChange={(e) => setU(e.target.value)} data-testid="admin-login-username" />
         <label htmlFor="a-pass" className="mt-5 block font-body text-sm font-semibold text-[#e5e5e5]">Password</label>
