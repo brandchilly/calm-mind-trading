@@ -36,7 +36,7 @@
   ],
   "updated_files": ["/app/backend/tests/test_ztc_api.py"],
   "success_rate": {"backend": "100%", "frontend": "95%"},
-  "test_credentials": "admin / ZtC-Calm-Trader-2026 from /app/memory/test_credentials.md (works)",
+  "test_credentials": "[removed] from /app/memory/test_credentials.md (works)",
   "seed_data_creation": "None. Test leads/registrations (TEST_ names, @test.example emails) were deleted by id afterwards; both collections are back to 0 docs.",
   "retest_needed": false,
   "should_main_agent_self_test": true,

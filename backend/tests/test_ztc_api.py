@@ -10,7 +10,7 @@ load_dotenv("/app/frontend/.env")
 load_dotenv("/app/backend/.env")
 BASE_URL = os.environ.get("REACT_APP_BACKEND_URL").rstrip("/")
 API = f"{BASE_URL}/api"
-ADMIN = {"username": "admin", "password": "ZtC-Calm-Trader-2026"}
+ADMIN = {"username": os.environ["ADMIN_USERNAME"], "password": os.environ["ADMIN_PASSWORD"]}
 
 CREATED = {"diagnostic_leads": [], "webinar_registrations": []}
 

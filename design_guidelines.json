@@ -256,7 +256,7 @@
     "route": "/admin",
     "access_control": {
       "mock_auth": true,
-      "default_credentials": { "username": "admin", "password": "Consistency2026!" },
+      "default_credentials": "set in Apps Script properties, never in the repo",
       "storage_key": "zero_to_consistency_admin_session"
     },
     "features": [

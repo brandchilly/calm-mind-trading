@@ -15,7 +15,7 @@ CREATED = []
 
 @pytest.fixture(scope="module")
 def token():
-    r = requests.post(f"{API}/admin/login", json={"username": "admin", "password": "ZtC-Calm-Trader-2026"})
+    r = requests.post(f"{API}/admin/login", json={"username": os.environ["ADMIN_USERNAME"], "password": os.environ["ADMIN_PASSWORD"]})
     if r.status_code != 200:
         pytest.skip("admin login failed")
     return r.json()["token"]
