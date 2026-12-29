@@ -1,7 +1,11 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { track } from "@/lib/analytics";
+import logo from "@/assets/logo.png";
 import { WordReveal } from "./motion";
+
+// alt is empty because the brand name is always written next to it.
+export const LogoMark = ({ className = "" }) => <img src={logo} alt="" width="192" height="192" className={`shrink-0 rounded-full ${className}`} />;
 
 export const Reveal = ({ children, delay = 0, className = "", as = "div", ...rest }) => {
   const reduce = useReducedMotion();

@@ -2,7 +2,7 @@ import { Target, HeartPulse, Eye, Layers, Info, Plus, Minus } from "lucide-react
 import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { OUTCOMES, FAQ, FINAL, FOOTER, NAV_LINKS } from "@/data/content";
 import { motion, useReducedMotion } from "framer-motion";
-import { Reveal, SectionHead, CtaButton } from "./shared";
+import { Reveal, SectionHead, CtaButton, LogoMark } from "./shared";
 import { WordReveal } from "./motion";
 
 const O_ICONS = [Target, HeartPulse, Eye, Layers];
@@ -98,7 +98,7 @@ export const Footer = ({ links = NAV_LINKS }) => (
       <div className={`grid gap-10 ${links.length ? "md:grid-cols-[1.5fr_1fr_1fr]" : "md:grid-cols-[2fr_1fr]"}`}>
         <div>
           <p className="flex items-center gap-2.5 font-display text-2xl font-bold tracking-tight text-white">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-[#FCD800] text-base font-extrabold text-[#0A0A0A]" aria-hidden="true">0</span>
+            <LogoMark className="h-16 w-16" />
             <span>Zero to <span className="text-[#FCD800]">Discipline</span></span>
           </p>
           <p className="mt-4 max-w-sm font-body text-base text-[#b5b5b5]">Trading Psychology Coaching</p>

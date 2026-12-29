@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { CalendarDays, Check, Flame, HeartPulse, Repeat, Brain, ShieldCheck } from "lucide-react";
 import { WEBINAR } from "@/data/content";
-import { CtaButton, Arc, Reveal, Eyebrow } from "./shared";
+import { CtaButton, Arc, Reveal, Eyebrow, LogoMark } from "./shared";
 import { HeroVisual } from "./HeroVisual";
 import { Ticket } from "./Ticket";
 import { WordReveal, FloatingDots } from "./motion";
@@ -144,7 +144,7 @@ export const WebinarNav = ({ onRegister }) => (
   <header data-testid="site-navbar" className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#0A0A0A]/80 backdrop-blur-xl">
     <nav className="container-x flex h-[72px] items-center justify-between gap-4" aria-label="Primary">
       <a href="#top" data-testid="nav-logo" className="group flex items-center gap-2 whitespace-nowrap font-display text-[15px] font-bold tracking-tight text-white min-[400px]:text-lg sm:gap-2.5 sm:text-xl">
-        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#FCD800] font-display text-base sm:h-9 sm:w-9 font-extrabold text-[#0A0A0A] transition-transform duration-500 group-hover:rotate-[360deg]" aria-hidden="true">0</span>
+        <LogoMark className="h-8 w-8 min-[360px]:h-10 min-[360px]:w-10 transition-transform duration-500 group-hover:rotate-[360deg] sm:h-14 sm:w-14" />
         <span>Zero to <span className="text-[#FCD800]">Discipline</span></span>
       </a>
       <div className="hidden sm:block">
