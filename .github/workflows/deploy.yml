@@ -33,7 +33,7 @@ jobs:
           REACT_APP_WHATSAPP_NUMBER: ${{ vars.REACT_APP_WHATSAPP_NUMBER }}
           REACT_APP_WHATSAPP_GROUP_URL: ${{ vars.REACT_APP_WHATSAPP_GROUP_URL || 'https://chat.whatsapp.com/BYjxIbV30cS0iXgXKXmHcU?s=cl&p=i&iam=2' }}
           REACT_APP_GA4_ID: ${{ vars.REACT_APP_GA4_ID }}
-          REACT_APP_META_PIXEL_ID: ${{ vars.REACT_APP_META_PIXEL_ID }}
+          REACT_APP_META_PIXEL_ID: ${{ vars.REACT_APP_META_PIXEL_ID }} # leave unset: the pixel is in public/index.html, setting this too counts visits twice
       # Pages has no SPA rewrites; serve the app for unknown paths, and /thank-you with a 200 for ad platforms that check it
       - run: cp build/index.html build/404.html && cp build/index.html build/thank-you.html
       - uses: actions/upload-pages-artifact@v3
