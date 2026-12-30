@@ -13,7 +13,7 @@ const daysToGo = () => {
   return Math.round((new Date(y, m - 1, d) - today) / 86400000);
 };
 
-const DateBadge = ({ center = false }) => {
+export const DateBadge = ({ center = false }) => {
   const n = daysToGo();
   const note = n > 1 ? `${n} days to go` : n === 1 ? "Tomorrow" : n === 0 ? "Today" : "";
   return (

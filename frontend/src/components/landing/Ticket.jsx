@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { WEBINAR } from "@/data/content";
 
 const N = 9;
 const finder = (r, c) => {
@@ -37,7 +38,7 @@ const TicketFace = () => (
         </div>
         <div className="mt-1.5 flex items-end justify-between gap-1.5">
           <div className="flex gap-1">
-            <Box label="Date" value="26 Dec" />
+            <Box label="Date" value={WEBINAR.dateShort} />
             <Box label="Time" value="2 Hrs" />
             <Box label="Entry" value="Free" />
           </div>

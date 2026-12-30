@@ -32,9 +32,9 @@ export const NOT_FOR = {
 export const WEBINAR = {
   eyebrow: "FREE MASTERCLASS",
   tagline: "India's Biggest Masterclass on Stock Market Psychology",
-  date: "26 December 2026",
-  dateShort: "26 Dec 2026",
-  dateISO: "2026-12-26",
+  date: "1 January 2027",
+  dateShort: "1 Jan",
+  dateISO: "2027-01-01",
   h1: "MIND OVER MARKET MASTERCLASS",
   h2: "MIND OVER MARKET",
   sub: "Master Your Mindset Before You Enter Your Next Trade in 2 hours",
@@ -49,6 +49,18 @@ export const WEBINAR = {
     "Why trading discipline matters.",
   ],
   cta: "REGISTER FOR FREE",
+};
+
+export const THANK_YOU = {
+  h1: "THANK YOU FOR REGISTERING",
+  sub: "You're registered for Mind Over Market!",
+  whatsapp: "JOIN OUR WHATSAPP GROUP",
+  nextTitle: "What Happens Next?",
+  next: [
+    { title: "Registration Received", desc: "We have your name, number, email and trading experience." },
+    { title: "Details On The Way", desc: "The masterclass details will be shared with you soon." },
+    { title: "Join The Masterclass", desc: "Discover how emotions, limiting beliefs and mental patterns influence your trading decisions." },
+  ],
 };
 
 export const PROBLEM = {
