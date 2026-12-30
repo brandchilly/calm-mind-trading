@@ -32,9 +32,9 @@ export const NOT_FOR = {
 export const WEBINAR = {
   eyebrow: "FREE MASTERCLASS",
   tagline: "India's Biggest Masterclass on Stock Market Psychology",
-  date: "1 January 2027",
-  dateShort: "1 Jan",
-  dateISO: "2027-01-01",
+  date: "16 January 2027",
+  dateShort: "16 Jan",
+  dateISO: "2027-01-16",
   h1: "MIND OVER MARKET MASTERCLASS",
   h2: "MIND OVER MARKET",
   sub: "Master Your Mindset Before You Enter Your Next Trade in 2 hours",
