@@ -32,6 +32,7 @@ export const WebinarModal = ({ open, onOpenChange }) => {
       const data = await postSheet({ full_name: f.full_name.trim(), email: f.email.trim(), phone: f.phone, experience_years: f.experience, cta_source: "webinar" });
       if (!data.ok) { setServerError(data.error || errorMessage()); setStatus("idle"); return; }
       track("webinar_registered", { cta: "webinar" });
+      window.fbq?.("track", "Lead"); // Meta standard event, selectable as an ad goal
       navigate("/thank-you");
     } catch (err) {
       setServerError(errorMessage(err));
