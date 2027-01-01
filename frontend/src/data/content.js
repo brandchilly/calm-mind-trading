@@ -51,6 +51,14 @@ export const WEBINAR = {
   cta: "REGISTER FOR FREE",
 };
 
+// Asked one per card before the personal details. Each key is a field in google-sheets/Code.gs.
+export const INQUIRY = [
+  { key: "experience_level", title: "What's Your Current Trading Experience?", sub: "This helps our mentors place you in the right batch.", options: ["Complete Beginner", "Some Experience", "Active Trader"] },
+  { key: "market", title: "Which Markets Are You Most Interested In?", sub: "We cover the full spectrum in class.", options: ["Equity", "Options (F&O)", "Commodities", "Forex", "Crypto"] },
+  { key: "class_timing", title: "What Class Timing Works Best For You?", sub: "We run multiple offline & online-support batches.", options: ["Weekday Mornings", "Weekday Evenings", "Weekends", "Flexible / Online"] },
+  { key: "trading_capital", title: "What Is Your Trading Capital?", sub: "This helps your mentor plan position sizing and risk for you.", options: ["₹10,000 – ₹50,000", "₹50,000 – ₹1 Lakh", "₹1 Lakh – ₹2 Lakh", "₹2 Lakh+"] },
+];
+
 export const THANK_YOU = {
   h1: "THANK YOU FOR REGISTERING",
   sub: "You're registered for Mind Over Market!",

@@ -3,7 +3,8 @@
 // Project Settings → Script properties: add ADMIN_USERNAME and ADMIN_PASSWORD (12+ characters). Never write them in this file, the repo is public.
 // Deploy → New deployment → Web app → Execute as: Me, Who has access: Anyone.
 const TAB = "Registrations";
-const HEADERS = ["Date", "Name", "Email", "Phone", "Experience (yrs)", "Source"];
+const HEADERS = ["Date", "Name", "Email", "Phone", "Experience (yrs)", "Source", "Experience Level", "Market", "Class Timing", "Trading Capital"];
+const ANSWERS = ["experience_level", "market", "class_timing", "trading_capital"]; // the last columns of HEADERS, in order
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[6-9]\d{9}$/;
 const SESSION_SECONDS = 21600; // 6 hours, the longest CacheService allows
@@ -25,7 +26,10 @@ function register(p) {
   try {
     const book = SpreadsheetApp.getActiveSpreadsheet();
     const sheet = book.getSheetByName(TAB) || book.insertSheet(TAB, 0);
+    const first = HEADERS.length - ANSWERS.length + 1;
     if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
+    // A Sheet made before the questions existed: title the new columns, unless something is already written there.
+    else if (sheet.getRange(1, 1).getValue() === HEADERS[0] && sheet.getRange(1, first).getValue() === "") sheet.getRange(1, first, 1, ANSWERS.length).setValues([HEADERS.slice(first - 1)]);
     sheet.appendRow([new Date()].concat(v.row));
   } finally {
     lock.releaseLock();
@@ -67,7 +71,7 @@ function list(p) {
   const values = sheet && sheet.getLastRow() > 0 ? sheet.getDataRange().getValues() : [];
   const rows = values
     .filter((r) => r[0] !== "" && r[0] !== HEADERS[0])
-    .map((r, i) => ({ id: i, created_at: r[0], full_name: r[1], email: r[2], phone: r[3], experience_years: r[4], cta_source: r[5] }))
+    .map((r, i) => ({ id: i, created_at: r[0], full_name: r[1], email: r[2], phone: r[3], experience_years: r[4], cta_source: r[5], experience_level: r[6], market: r[7], class_timing: r[8], trading_capital: r[9] }))
     .reverse();
   return { ok: true, rows: rows, sheet_url: book.getUrl() };
 }
@@ -85,7 +89,9 @@ function validate(p) {
   if (!PHONE_RE.test(phone)) return { error: "Please enter a valid 10-digit Indian mobile number." };
   if (String(p.experience_years || "").trim() === "" || !isFinite(exp) || exp > 60) return { error: "Please enter your years of trading experience." };
   if (exp < 2) return { error: "This masterclass is for traders with at least 2 years of trading experience." };
-  return { row: [asText(name), asText(email), "'+91" + phone, exp, asText(source)] };
+  // Answers may be missing: a visitor can still have the older page open.
+  const answers = ANSWERS.map((k) => asText(String(p[k] || "").trim().slice(0, 60)));
+  return { row: [asText(name), asText(email), "'+91" + phone, exp, asText(source)].concat(answers) };
 }
 
 // A leading = + - @ would make the Sheet run the value as a formula.
@@ -108,5 +114,6 @@ function selfTest() {
   check(validate(Object.assign({}, ok, { experience_years: "1" })).error, "rejects < 2 years");
   check(validate(Object.assign({}, ok, { experience_years: "" })).error, "rejects missing experience");
   check(validate(Object.assign({}, ok, { full_name: "=HYPERLINK(\"x\")" })).row[0].charAt(0) === "'", "neutralises formulas");
+  check(validate(Object.assign({}, ok, { market: "Equity", trading_capital: "=1+1" })).row.slice(5).join("|") === "|Equity||'=1+1", "stores answers in column order, missing ones blank");
   return "selfTest ok";
 }

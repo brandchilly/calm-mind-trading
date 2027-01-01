@@ -8,7 +8,8 @@ const TOKEN_KEY = "ztc_admin_token";
 const TABLES = {
   webinar_registrations: {
     label: "Webinar Registrations",
-    cols: [["created_at", "Date"], ["full_name", "Name"], ["email", "Email"], ["phone", "Phone"], ["experience_years", "Experience (yrs)"], ["cta_source", "Source"]],
+    cols: [["created_at", "Date"], ["full_name", "Name"], ["email", "Email"], ["phone", "Phone"], ["experience_years", "Experience (yrs)"], ["cta_source", "Source"],
+      ["experience_level", "Experience Level"], ["market", "Market"], ["class_timing", "Class Timing"], ["trading_capital", "Trading Capital"]],
   },
 };
 
@@ -68,7 +69,7 @@ const DataTable = ({ name, rows }) => {
   const { cols } = TABLES[name];
   return (
     <div className="overflow-x-auto rounded-2xl border border-white/10">
-      <table className="w-full min-w-[900px] text-left font-body text-sm" data-testid={`admin-table-${name}`}>
+      <table className="w-full min-w-[1350px] text-left font-body text-sm" data-testid={`admin-table-${name}`}>
         <thead className="bg-[#1A1A1A] text-xs uppercase tracking-[0.1em] text-[#FCD800]">
           <tr>{cols.map(([k, l]) => <th key={k} className="px-4 py-3 font-bold">{l}</th>)}</tr>
         </thead>
