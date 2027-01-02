@@ -34,23 +34,30 @@ export default function ThankYou() {
       </header>
       <main className="hero-grid relative overflow-hidden">
         <Arc className="-right-40 -top-40 h-[520px] w-[520px]" />
-        <div className="container-x relative pb-14 pt-7 text-center sm:py-14">
-          <CheckCircle2 className="mx-auto mb-4 h-12 w-12 text-[#FCD800] sm:mb-6 sm:h-16 sm:w-16" strokeWidth={1.5} aria-hidden="true" />
-          <h1 ref={heading} tabIndex={-1} data-testid="thank-you-heading" className="font-poster text-[2.75rem] uppercase leading-[0.95] tracking-wide text-white !outline-none min-[400px]:text-5xl sm:text-6xl lg:text-7xl">
-            <WordReveal text={THANK_YOU.h1} step={0.1} />
+        <div className="container-x relative pb-14 pt-7 text-center sm:pt-10">
+          <p className="flex items-center justify-center gap-2 font-display text-base font-semibold text-[#FCD800] sm:text-xl">
+            <CheckCircle2 className="h-7 w-7 shrink-0 fill-[#FCD800] text-[#0A0A0A]" aria-hidden="true" />
+            {THANK_YOU.sub}
+          </p>
+          <h1 ref={heading} tabIndex={-1} data-testid="thank-you-heading" className="mt-4 font-poster text-[2.75rem] uppercase leading-[0.95] tracking-wide text-white !outline-none min-[400px]:text-5xl sm:text-6xl lg:text-7xl">
+            {THANK_YOU.h1.map((line, i) => (
+              <span key={line} className="block lg:inline"><WordReveal text={line} delay={i * 0.3} step={0.1} />{" "}</span>
+            ))}
           </h1>
-          <p className="mb-5 mt-3 text-balance sm:mb-7 sm:mt-4 font-display text-lg font-semibold leading-snug text-[#FCD800] sm:text-2xl">{THANK_YOU.sub}</p>
-          <DateBadge center />
           {GROUP_URL && (
-            <a href={GROUP_URL} target="_blank" rel="noopener noreferrer" data-cta="whatsapp-group" data-testid="thank-you-whatsapp"
-              onClick={() => track("cta_click", { cta: "whatsapp-group" })}
-              className="btn-shine relative mt-6 inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-full bg-[#25D366] px-5 py-4 font-body text-[15px] font-extrabold uppercase tracking-[0.05em] text-[#0A0A0A] shadow-[0_10px_40px_-8px_rgba(37,211,102,0.55)] transition-transform duration-300 hover:-translate-y-0.5 sm:mt-8 sm:w-auto sm:px-10 sm:py-5 sm:text-lg">
-              <MessageCircle className="h-6 w-6 shrink-0" strokeWidth={2.25} aria-hidden="true" />
-              {THANK_YOU.whatsapp}
-            </a>
+            <>
+              <p data-testid="thank-you-last-step" className="mt-4 text-balance font-body text-lg leading-[1.55] text-[#F5F5F5] sm:mt-5 sm:text-xl">{THANK_YOU.lastStep}</p>
+              <a href={GROUP_URL} target="_blank" rel="noopener noreferrer" data-cta="whatsapp-group" data-testid="thank-you-whatsapp"
+                onClick={() => track("cta_click", { cta: "whatsapp-group" })}
+                className="btn-shine relative mt-6 inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-full bg-[#25D366] px-5 py-4 font-body text-[15px] max-[359px]:px-3 max-[359px]:text-[13px] font-extrabold uppercase tracking-[0.05em] text-[#0A0A0A] shadow-[0_10px_40px_-8px_rgba(37,211,102,0.55)] transition-transform duration-300 hover:-translate-y-0.5 sm:w-auto sm:px-10 sm:py-5 sm:text-lg">
+                <MessageCircle className="h-6 w-6 shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                {THANK_YOU.whatsapp}
+              </a>
+            </>
           )}
+          <div className="mt-10"><DateBadge center /></div>
           <h2 className="h2 mt-14 font-display text-white sm:mt-20">{THANK_YOU.nextTitle}</h2>
-          <ol className="mt-8 grid gap-4 text-left md:grid-cols-3">
+          <ol className="mt-8 grid gap-4 md:grid-cols-3">
             {THANK_YOU.next.map((s, i) => (
               <Reveal as="li" key={s.title} delay={i * 0.1} data-testid={`thank-you-step-${i}`} className="card-dark p-6 sm:p-7">
                 <span className="font-poster text-4xl text-[#FCD800]" aria-hidden="true">0{i + 1}</span>

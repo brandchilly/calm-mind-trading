@@ -60,13 +60,14 @@ export const INQUIRY = [
 ];
 
 export const THANK_YOU = {
-  h1: "THANK YOU FOR REGISTERING",
-  sub: "You're registered for Mind Over Market!",
+  h1: ["One step left.", "Join the group."],
+  sub: "Thank you, you're registered!",
+  lastStep: "You will get the class link and all details in our WhatsApp group. Join now!",
   whatsapp: "JOIN OUR WHATSAPP GROUP",
   nextTitle: "What Happens Next?",
   next: [
     { title: "Registration Received", desc: "We have your name, number, email and trading experience." },
-    { title: "Details On The Way", desc: "The masterclass details will be shared with you soon." },
+    { title: "Details On The Way", desc: "All the masterclass details will be shared in our WhatsApp group." },
     { title: "Join The Masterclass", desc: "Discover how emotions, limiting beliefs and mental patterns influence your trading decisions." },
   ],
 };
